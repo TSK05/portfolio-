@@ -378,6 +378,28 @@ body.motion-paused :is(.btn,.project-cta,.contact-links a){transform:none;transi
 .scene-footer button{padding:6px 8px;min-height:44px;color:#e9eaff;border:1px solid #4a5079;border-radius:8px;background:#191d35;font:inherit;cursor:pointer}
 .bench-panel:focus-visible{outline-offset:-3px}
 body.motion-paused .workbench *,body.motion-paused .workbench *::after{animation:none!important}
+/* Scroll depth: motion follows viewport position, not a timer. */
+.scroll-rail{position:absolute;z-index:1;bottom:-2px;left:0;right:0;height:3px;overflow:hidden;pointer-events:none}
+.scroll-rail span{display:block;width:100%;height:100%;transform:scaleX(var(--read-progress,0));transform-origin:left;background:linear-gradient(90deg,#76f9c9,#86e7ff,#ac9aff,#ff9cde,#ffce7e);box-shadow:0 0 10px #96ddff}
+.scene-shell{perspective:1000px}
+.scroll-depth-ready .workbench{transform-origin:50% 58%;transform:rotateX(var(--bench-rotate,0deg)) translateY(var(--bench-travel,0px));}
+.scroll-depth-ready .project-art{
+ transform-origin:50% 82%;
+ transform:perspective(740px) translate3d(0,var(--art-travel,0px),0) rotateX(var(--art-rotate,0deg)) rotateY(var(--art-bank,0deg)) scale(var(--art-scale,1));
+}
+.scroll-depth-ready .project-art::after{
+ content:'';position:absolute;inset:0;pointer-events:none;opacity:var(--art-light,0);
+ background:linear-gradient(132deg,#fff6,transparent 50%,#908bff24);mix-blend-mode:screen
+}
+.scroll-depth-ready .project-art svg{transform:translateY(var(--art-inner,0px))}
+.scroll-depth-ready .proj-card:hover .project-art svg,.scroll-depth-ready .proj-card:focus-within .project-art svg{transform:translateY(calc(var(--art-inner,0px) - 3px)) scale(1.045)}
+body.motion-paused .workbench,body.motion-paused .project-art,body.motion-paused .project-art svg{transform:none!important}
+body.motion-paused .project-art::after{opacity:0!important}
+@media(prefers-reduced-motion:reduce){
+ .scroll-depth-ready .workbench,.scroll-depth-ready .project-art,.scroll-depth-ready .project-art svg{transform:none!important}
+ .scroll-depth-ready .project-art::after{opacity:0!important}
+}
+
 </style>
 </head>
 <body>
@@ -398,6 +420,7 @@ body.motion-paused .workbench *,body.motion-paused .workbench *::after{animation
       <span></span><span></span><span></span>
     </button>
   </nav>
+  <div class="scroll-rail" aria-hidden="true"><span></span></div>
 </header>
 
 <main id="main-content">
@@ -705,6 +728,62 @@ motion.addEventListener('click', () => {
 });
 updateMotionControl();
 reduced.addEventListener?.('change',updateMotionControl);
+// Layered 3D scroll. Only decorative surfaces move; copy and card links stay put.
+const root = document.documentElement;
+const bench = document.querySelector('.workbench');
+const arts = [...document.querySelectorAll('.project-art')];
+const smallScreen = matchMedia('(max-width: 740px)');
+const inRange = new Set(arts);
+if ('IntersectionObserver' in window) {
+  const opt = new IntersectionObserver((entries) => {
+    entries.forEach(entry => entry.isIntersecting ? inRange.add(entry.target) : inRange.delete(entry.target));
+    queueDepth();
+  }, { rootMargin: '140px 0px' });
+  arts.forEach(art => opt.observe(art));
+}
+const clampUnit = value => Math.min(1, Math.max(0, value));
+const easeOut = value => 1 - Math.pow(1 - value, 2);
+let painting = false;
+function queueDepth() {
+  if (painting) return;
+  painting = true;
+  requestAnimationFrame(paintDepth);
+}
+function paintDepth() {
+  painting = false;
+  const y = Math.max(0, window.scrollY);
+  const vh = Math.max(1, window.innerHeight);
+  root.style.setProperty('--read-progress', clampUnit(y / Math.max(1, root.scrollHeight - vh)).toFixed(4));
+  const on = !(reduced.matches || document.body.classList.contains('motion-paused'));
+  root.classList.toggle('scroll-depth-ready', on);
+  if (!on) return;
+  const strength = smallScreen.matches ? .54 : 1;
+  const intro = y < vh * 1.4 ? easeOut(clampUnit(y / (vh * .8))) : 1;
+  const artFrames = [...inRange].map(art => {
+    const bounds = art.closest('.proj-card').getBoundingClientRect();
+    const entry = 1 - easeOut(clampUnit((vh * 1.04 - bounds.top) / (vh * .42)));
+    const centerDiff = Math.max(-1, Math.min(1, (bounds.top + bounds.height * .28 - vh * .5) / (vh * .5)));
+    return [art, entry, centerDiff];
+  });
+  bench.style.setProperty('--bench-rotate', (intro * 10 * strength).toFixed(2) + 'deg');
+  bench.style.setProperty('--bench-travel', (intro * 28 * strength).toFixed(2) + 'px');
+  artFrames.forEach(([art, entry, centerDiff]) => {
+    const handed = arts.indexOf(art) % 2 === 0 ? -1 : 1;
+    art.style.setProperty('--art-travel', (entry * 9 * strength).toFixed(2) + 'px');
+    art.style.setProperty('--art-rotate', (entry * 17 * strength).toFixed(2) + 'deg');
+    art.style.setProperty('--art-bank', (entry * 7 * strength * handed).toFixed(2) + 'deg');
+    art.style.setProperty('--art-scale', (1 - entry * .046 * strength).toFixed(3));
+    art.style.setProperty('--art-inner', (centerDiff * 4 * strength).toFixed(2) + 'px');
+    art.style.setProperty('--art-light', (entry * .27 * strength).toFixed(2));
+  });
+}
+window.addEventListener('scroll', queueDepth, {passive:true});
+window.addEventListener('resize', queueDepth, {passive:true});
+motion.addEventListener('click', queueDepth);
+reduced.addEventListener?.('change', queueDepth);
+smallScreen.addEventListener?.('change', queueDepth);
+queueDepth();
+
 </script>
 </body>
 </html>
