@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vootla Tharun Sri Krishna — Portfolio</title>
+<title>Tharun Sri Krishna | UX, AI &amp; Full-Stack</title>
+<meta name="description" content="Vootla Tharun Sri Krishna, 2026 computer science graduate working across UX development, AI engineering, and full-stack web applications.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -227,13 +228,81 @@
     .contact-box{padding:40px 24px;}
     .contact-box h2{font-size:28px;}
   }
+/* Portfolio redesign */
+:root {
+  color-scheme:dark; --bg:#0c1023;--bg-card:#151b34;--bg-card-hover:#19203e;
+  --line:#293154;--line-strong:#46557d;--accent:#79f4ff;--accent-dim:#193648;
+  --text:#f6f5ff;--text-mid:#cad0e5;--text-dim:#a9b1cc;--orchid:#bca5ff;--pink:#ff89c3;
+}
+html{scroll-padding-top:90px} body{background:radial-gradient(ellipse 67rem 42rem at 92% 8%,#252052 0%,transparent 77%),var(--bg)}
+header{background:#0b1024eb;backdrop-filter:blur(16px)} nav{padding-block:15px}
+.logo{border-radius:12px;box-shadow:inset 0 0 20px #83f1ff16;color:var(--accent);border-color:#5cb4d2}
+.nav-links a{font-size:13px;letter-spacing:.025em;text-transform:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.skip-link{position:fixed;z-index:200;left:16px;top:12px;transform:translateY(-200%);background:var(--accent);color:#081320;padding:10px 16px;border-radius:10px}.skip-link:focus{transform:none}
+.hero.wrap{padding:128px 40px 0;border:0;max-width:1260px}
+.hero-grid{grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4.75rem);align-items:center}
+.hero-copy{min-width:0;padding-bottom:12px}
+.hero .badge{font-size:.82rem;margin:0 0 25px;color:#b8fff3;border-color:#5ddcca70;background:#143439}
+.hero-kicker{color:#c6b8fc;font-size:.83rem;margin-bottom:14px;letter-spacing:.13em}
+.hero h1{font-size:clamp(3.05rem,5.8vw,5.45rem);line-height:.96;letter-spacing:-.08em;margin-bottom:25px}
+.hero h1 .accent-line{background:linear-gradient(100deg,#74f5ff,#ad9dff 61%,#ff8fc8);background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.07em}
+.hero p.lede{font-size:1.05rem;max-width:30rem;margin-bottom:24px;line-height:1.75}
+.btn{border-radius:12px;font-size:.96rem;padding:12px 20px}.btn-primary{background:linear-gradient(100deg,#80f7ff,#c5b5ff);color:#111932}.btn-primary:hover{background:#c5f9ff}
+.hero-tracks{display:flex;gap:8px 12px;flex-wrap:wrap;list-style:none;margin-top:25px;color:#c3c9e2;font-family:'JetBrains Mono',monospace;font-size:.76rem}
+.hero-tracks li{padding:3px 0}.hero-tracks li+li::before{content:' / ';color:#9f87ed;margin-right:8px}
+.scene-shell{perspective:1000px;min-width:0}
+.scene{--rx:0deg;--ry:0deg;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.06;max-height:520px;background:radial-gradient(ellipse at 52% 39%,#5738a8 0%,#242459 48%,#10152d 78%);border:1px solid #7465b7;border-radius:26px;box-shadow:0 24px 80px #050a1cb5,inset 0 0 55px #110d3666;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .32s ease;transform-style:preserve-3d}
+.scene-grid{position:absolute;inset:18% -30% -37%;z-index:-1;background-image:linear-gradient(#a297f935 1px,transparent 1px),linear-gradient(90deg,#a297f935 1px,transparent 1px);background-size:34px 34px;transform:perspective(420px) rotateX(54deg);mask-image:linear-gradient(transparent,#000 48%,#000 78%,transparent)}
+.orbit{position:absolute;left:50%;top:49%;width:74%;aspect-ratio:1.19;transform:translate(-50%,-50%) rotate(-23deg);border:1px solid #b99eff8c;border-radius:50%;box-shadow:0 0 18px #b99eff29,inset 0 0 18px #b99eff29}
+.orbit-two{width:69%;transform:translate(-50%,-50%) rotate(31deg);border-color:#54f2ff87;box-shadow:0 0 20px #54f2ff27}
+.orbit-one:after,.orbit-two:after{content:'';position:absolute;height:8px;width:8px;top:26%;right:3%;border-radius:50%;background:#adfaff;box-shadow:0 0 15px #7feeff}
+.orbit-two:after{top:auto;bottom:10%;right:16%;background:#ffa6e8;box-shadow:0 0 16px #ff9bfa}
+.avatar{position:absolute;inset:auto 10% 3%;width:80%;height:91%;overflow:visible;filter:drop-shadow(0 16px 24px #080a26b5);animation:drift 7s ease-in-out infinite;transform-origin:50% 80%}
+.avatar-head{transform-origin:208px 254px;animation:nod 7s ease-in-out infinite}
+.avatar-eyes{transform-origin:212px 177px;animation:blink 7s linear infinite}
+.hud{position:absolute;font:.7rem 'JetBrains Mono',monospace;letter-spacing:.08em;color:#d4cbfa;z-index:2}.hud span,.scene-footer b{color:#77ffdf}.hud-top{top:17px;left:20px}.hud-bottom{right:20px;bottom:16px}
+.float-card{position:absolute;z-index:3;display:grid;gap:7px;padding:9px 11px;background:#10142de8;border:1px solid #9284e08f;color:#e4e0fa;border-radius:10px;box-shadow:0 10px 26px #0b082855;backdrop-filter:blur(10px);animation:cardFloat 7s ease-in-out infinite}
+.float-card b{font:500 .66rem 'JetBrains Mono',monospace;color:#bfbbec;white-space:nowrap}
+.float-card code{font:.68rem/1.48 'JetBrains Mono',monospace}.float-card em{color:#e3a7ff;font-style:normal}.float-card strong{color:#74ffdf;font-weight:500}.float-card i{display:inline-block;width:4px;height:4px;border-radius:50%;background:#e4a6fa;margin-right:1px}.float-card i:nth-child(2){background:#ad96fc}.float-card i:last-child{background:#70f8e3}
+.terminal{left:5%;bottom:16%}.stack-card{right:5%;top:28%;animation-delay:-3.5s}
+.scene-footer{padding:9px 1px 0;min-height:42px;display:flex;gap:8px;align-items:center;justify-content:space-between;font: .68rem 'JetBrains Mono',monospace;letter-spacing:.08em;color:#bbc1dc}
+.scene-footer button{font:inherit;padding:6px 9px;border-radius:6px;color:var(--text-mid);background:#161a36;border:1px solid var(--line);cursor:pointer}
+body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{animation-play-state:paused!important}
+body.motion-paused .scene{transform:none}
+@keyframes drift{50%{transform:translateY(-8px) rotate(-1.4deg)}}
+@keyframes nod{50%{transform:rotate(3deg)}}
+@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@keyframes cardFloat{50%{transform:translateY(7px)}}
+.signal-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:42px 0 0}
+.signal-bar span{background:#10162b;display:flex;gap:12px;align-items:center;padding:13px 17px;font-size:.84rem;color:var(--text-mid)}.signal-bar b{color:var(--orchid);font:.95rem 'JetBrains Mono',monospace}
+main>section:not(.hero){padding:74px 0}.hero+#about{margin-top:56px}
+.eyebrow{color:#a9f7ff;font-size:.76rem}.section-title{font-size:clamp(2rem,4.4vw,3.45rem);line-height:1.03;letter-spacing:-.05em}
+.proj-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.proj-card{border-radius:21px;padding:20px;box-shadow:0 12px 24px #060b1833}
+.proj-tag{font-size:.75rem;margin-bottom:8px}.proj-card h3{font-size:1.48rem;letter-spacing:-.025em}.proj-card ul{font-size:1rem}.chip{font-size:.76rem}
+.project-art{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-height:155px;aspect-ratio:2.65;margin-bottom:18px;border:1px solid #a993ff5a;border-radius:11px;color:#cbdfff;background:radial-gradient(ellipse at 46% 15%,#443084,#181d42 67%,#131732 100%)}
+.project-art::before{content:'';position:absolute;z-index:-1;inset:0;background-image:linear-gradient(#c1bcff20 1px,transparent 1px),linear-gradient(90deg,#c1bcff20 1px,transparent 1px);background-size:21px 21px;mask-image:linear-gradient(transparent,#000)}
+.project-art svg{width:64%;height:87%;max-height:151px;filter:drop-shadow(0 10px 14px #090b24);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.proj-card:hover .project-art svg,.proj-card:focus-within .project-art svg{transform:scale(1.045) translateY(-3px)}
+.art-ai{background:radial-gradient(ellipse at 56% 28%,#21565d,#162648 66%,#122036)}.art-bot{background:radial-gradient(ellipse at 50% 5%,#414da4,#191c48 69%,#151932)}
+.art-ux{background:radial-gradient(ellipse at 48% 20%,#723c85,#342350 66%,#1e173a)}
+.project-cta{align-self:flex-start;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px;margin-top:14px}
+.case-intro,.case-card p,.exp-desc{font-size:1rem}.case-card,.skill-group,.cert-card{border-radius:17px}.case-card,.contact-box{background:linear-gradient(140deg,#1f2145,#151a33)}
+.contact-box{border-color:#594d85;padding:clamp(28px,6vw,64px)}.contact-box h2{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.045em;line-height:1.1}
+.reveal{opacity:1;transform:none}.js-motion .reveal:not(.in){opacity:0;transform:translateY(15px)}
+@media(max-width:950px){.hero.wrap{padding:108px 32px 0}.hero-grid{gap:24px}.hero h1{font-size:clamp(3.05rem,6.4vw,4.75rem)}.stack-card{right:3%;top:26%}.terminal{left:3%}.float-card{padding:7px 8px}.signal-bar span{padding:11px;font-size:.8rem}.skills-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:740px){.hero.wrap{padding:104px 22px 0}.hero-grid{grid-template-columns:1fr;gap:20px}.hero h1{font-size:clamp(3.4rem,10vw,5.1rem)}.hero .badge{margin-bottom:18px}.hero-copy{padding-bottom:0}.scene-shell{max-width:580px}.signal-bar{margin-top:22px}.signal-bar span{flex-direction:column;align-items:flex-start;gap:5px}.hero+#about{margin-top:36px}main>section:not(.hero){padding:55px 0}.proj-grid,.case-grid{grid-template-columns:1fr}.proj-card{padding:15px}.nav-links a{font-size:.9rem}}
+@media(max-width:400px){.hero-wrap,.hero.wrap{padding-inline:16px}.hero h1{font-size:3.15rem}.signal-bar span{padding:8px}.float-card code,.float-card b{font-size:.57rem}.hud{font-size:.6rem}.hero-tracks{font-size:.68rem}.scene-footer{font-size:.57rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scene{transform:none!important}.js-motion .reveal:not(.in){opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <header>
   <nav>
-    <div class="logo">TS</div>
+    <a class="logo" href="#main-content" aria-label="Portfolio home">TS</a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -242,44 +311,82 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
   </nav>
 </header>
 
-<main>
-  <section class="hero wrap" style="border-top:none;">
+<main id="main-content">
+  <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-grid">
-      <div>
-        <div class="badge">Open to 2026 roles</div>
-        <h1>Vootla Tharun<span class="accent-line">Sri Krishna</span></h1>
-        <p class="lede">Computer Science graduate (2026) building AI-powered and full-stack applications — from object detection models to production web apps. Comfortable across the stack, from Python and Java to React and cloud deployment.</p>
+      <div class="hero-copy">
+        <div class="badge">Available for early-career roles</div>
+        <p class="hero-kicker mono">VOOTLA THARUN SRI KRISHNA</p>
+        <h1 id="hero-title">Design boldly.<br><span class="accent-line">Engineer ideas.</span></h1>
+        <p class="lede">I’m Tharun, a 2026 computer science graduate. I build thoughtful interfaces, full-stack apps, and AI prototypes, from task planners to computer vision.</p>
         <div class="btn-row">
-          <a href="#projects" class="btn btn-primary">View projects</a>
+          <a href="#projects" class="btn btn-primary">Explore my work</a>
           <a href="#contact" class="btn btn-ghost">Get in touch</a>
         </div>
+        <ul class="hero-tracks" aria-label="Areas of work"><li>UX Development</li><li>AI Engineering</li><li>Full-Stack</li></ul>
       </div>
-      <div class="stat-grid">
-        <div class="stat-card">
-          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
-          <div><div class="stat-num">7.54</div><div class="stat-label">CGPA — GIET, CSE</div></div>
+      <div class="scene-shell">
+        <div class="scene" id="hero-scene" aria-hidden="true">
+          <div class="scene-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hud hud-top"><span>●</span> THARUN.EXE</div>
+          <div class="hud hud-bottom">01 &nbsp; CREATIVE DEVELOPER</div>
+          <div class="float-card terminal"><b><i></i><i></i><i></i> &nbsp; workspace</b><code><em>const</em> maker = {<br>&nbsp; design: <strong>true</strong>,<br>&nbsp; code: <strong>true</strong><br>};</code></div>
+          <div class="float-card stack-card"><b>BUILD STATUS</b><code><strong>●</strong> Ready to ship</code></div>
+          <svg class="avatar" viewBox="0 0 400 425" role="presentation">
+             <defs>
+              <linearGradient id="jacket" x2="0.94" y2="1"><stop stop-color="#8066ff"/><stop offset=".48" stop-color="#332286"/><stop offset="1" stop-color="#141737"/></linearGradient>
+              <linearGradient id="jacketSide" x2="1" y2="1"><stop stop-color="#974dff"/><stop offset="1" stop-color="#252151"/></linearGradient>
+              <linearGradient id="face" x2="0.94" y2="1"><stop stop-color="#fdb98c"/><stop offset=".55" stop-color="#bf765e"/><stop offset="1" stop-color="#673552"/></linearGradient>
+              <linearGradient id="faceLight" x2="1" y2="1"><stop stop-color="#ffc49d"/><stop offset="1" stop-color="#aa5c57"/></linearGradient>
+              <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#434073"/><stop offset=".45" stop-color="#201b38"/><stop offset="1" stop-color="#110f25"/></linearGradient>
+              <linearGradient id="collar" x2="1" y2=".8"><stop stop-color="#52eafa"/><stop offset=".65" stop-color="#a58eff"/><stop offset="1" stop-color="#ff73ca"/></linearGradient>
+              <radialGradient id="floor"><stop stop-color="#9a73ff" stop-opacity=".7"/><stop offset="1" stop-color="#5341cc" stop-opacity="0"/></radialGradient>
+              <filter id="soft-glow"><feGaussianBlur stdDeviation="5"/></filter>
+             </defs>
+             <ellipse cx="207" cy="379" rx="163" ry="33" fill="url(#floor)"/>
+             <ellipse cx="207" cy="373" rx="147" ry="31" fill="none" stroke="#9e8bff" stroke-opacity=".55"/>
+             <ellipse cx="207" cy="371" rx="153" ry="36" fill="none" stroke="#60e8fe" stroke-opacity=".43" stroke-dasharray="4 7"/>
+             <g class="avatar-body">
+              <path d="M56 350c5-36 17-59 41-69l61-22 21-15h55l21 14 56 22c23 10 34 33 40 69l-1 11c-57 38-230 47-295 0z" fill="#9c65ff" opacity=".5" filter="url(#soft-glow)"/>
+              <path d="M56 350c5-36 17-59 41-69l61-22 21-15h55l21 14 56 22c23 10 34 33 40 69l-1 11c-57 38-230 47-295 0z" fill="url(#jacket)" stroke="#ab8dff" stroke-width="2"/>
+              <path d="m59 355 37-67 33-13 16 106c-36-1-61-12-86-26Zm291 0-36-68-28-11-20 104c36-3 61-12 84-25Z" fill="url(#jacketSide)" opacity=".63"/>
+              <path d="m164 258 27-28h37l24 30 26 21-22 101-106 1-13-101z" fill="#171633"/>
+              <path d="M178 225h56l3 43-21 25-25-9-17-20z" fill="url(#face)"/>
+              <path d="M175 261q33 31 63 0l16 11q-3 15-16 24l-25 10-26-11q-18-6-26-23z" fill="#28204e"/>
+              <path d="m164 268 16 26 32 13 30-12 14-25" fill="none" stroke="url(#collar)" stroke-width="3" stroke-linecap="round"/>
+              <path d="m212 308 1 75m-79-94-15 23 14 13-7 48m159-84 14 23-14 13 7 48" fill="none" stroke="#afa1ed" stroke-opacity=".45" stroke-width="2"/>
+              <path d="M145 341h27m-24 8h17m92-17 11 8-11 8m-12-16-11 8 11 8" fill="none" stroke="#66e4ff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+              <g class="avatar-head">
+                <path d="M151 163q-19-17-20 7c-1 20 12 30 25 26m99-34q18-18 24 3c6 18-9 35-22 32" fill="url(#faceLight)" stroke="#c37d73" stroke-width="2"/>
+                <path d="M150 162c-3-37 17-69 53-71 43-3 70 24 67 68l-5 49c-3 26-28 53-52 57-29 4-57-23-63-52z" fill="url(#face)" stroke="#f2a88f" stroke-width="1.7"/>
+                <path d="M156 154c4-27 20-47 49-51 29-4 53 12 58 38-15 4-24 5-39 2-15-3-26-9-39-1l-14 26-13 38z" fill="url(#faceLight)" opacity=".52"/>
+                <path d="M152 180q-10-17-10-41c-1-19 6-28 10-43-8-8-6-20 6-23 4-11 20-17 35-14 12-16 43-19 60-7 18 2 28 15 24 28 17 19 7 55-4 76l-9 12-3-28c-3-8-7-16-14-24-16 9-45 11-66 4-3 14-8 25-19 33l-6 28z" fill="url(#hair)" stroke="#8472a8" stroke-width="1.9"/>
+                <path d="M158 90c27-31 68-39 104-16m-87 4c30-22 61-22 80-10m-90 39c23-14 52-10 68-18" fill="none" stroke="#bba5ff" stroke-opacity=".37" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M167 165q14-9 30-3m29-2q16-7 29 0" fill="none" stroke="#3e2439" stroke-width="4" stroke-linecap="round"/>
+                <g class="avatar-eyes">
+                 <path d="M174 176q10-6 19 0m38-1q10-6 18 0" stroke="#472536" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+                 <ellipse cx="184" cy="177" rx="3.7" ry="4.4" fill="#28192c"/><ellipse cx="240" cy="176" rx="3.7" ry="4.4" fill="#28192c"/>
+                 <circle cx="185.2" cy="175.9" r="1.1" fill="#ffe9d5"/><circle cx="241.2" cy="174.9" r="1.1" fill="#ffe9d5"/>
+                </g>
+                <path d="M209 175c-2 10-8 19-5 23q5 4 13 1" fill="none" stroke="#9a5054" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M193 215q15-5 31 0-8 5-15 5t-16-5" fill="#713948"/><path d="M197 216q11 2 22 0m-18 13q8 3 16 0" fill="none" stroke="#f2a290" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M155 193q2 8 9 12m94-12q-1 9-6 15" fill="none" stroke="#ffbeaa" stroke-opacity=".5" stroke-width="2"/>
+              </g>
+             </g>
+          </svg>
         </div>
-        <div class="stat-card">
-          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
-          <div><div class="stat-num">2</div><div class="stat-label">Internships completed</div></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
-          <div><div class="stat-num">4</div><div class="stat-label">Projects featured</div></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v5c0 5 4 8 9 10 5-2 9-5 9-10V7l-9-5Z"/></svg></div>
-          <div><div class="stat-num">AWS</div><div class="stat-label">Certified Cloud Practitioner</div></div>
-        </div>
+        <div class="scene-footer"><span><b>●</b> INTERACTIVE PORTRAIT</span><button id="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button></div>
       </div>
     </div>
+    <div class="signal-bar" aria-label="At a glance"><span><b>2026</b> Computer science graduate</span><span><b>04</b> Featured projects</span><span><b>AWS</b> Certified Cloud Practitioner</span></div>
   </section>
+
 
   <section id="about">
     <div class="wrap about-grid">
@@ -337,7 +444,7 @@
       <span class="eyebrow reveal">03 / Projects</span>
       <h2 class="section-title reveal">Selected work</h2>
       <div class="proj-grid">
-        <div class="proj-card reveal">
+        <div class="proj-card reveal"><div class="project-art art-ai" aria-hidden="true"><svg viewBox="0 0 300 130"><rect x="58" y="15" width="184" height="100" rx="12" fill="#102a3d" stroke="#73f9e2"/><path d="M147 100c1-25 2-44 28-64 1 24-8 40-27 46m0 6c-8-23-19-32-43-31 6 17 22 23 40 19" fill="#74e9bd" stroke="#b4ffe0" stroke-width="2"/><path d="M104 44v-7h11m54 0h10v10m0 44v8h-10m-55 0h-10v-10" fill="none" stroke="#8df9ff" stroke-width="2"/><circle cx="226" cy="30" r="3" fill="#78fcdc"/></svg></div>
           <div class="proj-tag">computer vision</div>
           <h3>Object detection for plant classification</h3>
           <ul>
@@ -348,7 +455,7 @@
             <span class="chip">YOLOv5</span><span class="chip">OpenCV</span><span class="chip">AWS Lambda</span>
           </div>
         </div>
-        <div class="proj-card reveal">
+        <div class="proj-card reveal"><div class="project-art art-bot" aria-hidden="true"><svg viewBox="0 0 300 130"><rect x="59" y="16" width="182" height="102" rx="11" fill="#111c49" stroke="#788bf0"/><rect x="78" y="38" width="104" height="19" rx="8" fill="#3d56a7"/><rect x="120" y="64" width="101" height="19" rx="8" fill="#6c55c4"/><rect x="78" y="90" width="67" height="14" rx="7" fill="#34478b"/><path d="M89 47h54m-5 27h60m-108 23h43" stroke="#d3d9ff" stroke-width="2" stroke-linecap="round"/><path d="m197 37 26-9-9 23-6-8-11-6Zm11 6 7-7" fill="none" stroke="#94eeff" stroke-width="2" stroke-linejoin="round"/></svg></div>
           <div class="proj-tag">automation</div>
           <h3>Telegram chatbot with Python &amp; Flask</h3>
           <ul>
@@ -359,7 +466,7 @@
             <span class="chip">Python</span><span class="chip">Flask</span><span class="chip">EC2</span><span class="chip">MongoDB</span>
           </div>
         </div>
-        <div class="proj-card reveal">
+        <div class="proj-card reveal"><div class="project-art art-dev" aria-hidden="true"><svg viewBox="0 0 300 130"><rect x="52" y="18" width="197" height="98" rx="10" fill="#19183f" stroke="#a892ff"/><path d="M52 37h197" stroke="#8b78d3"/><circle cx="64" cy="28" r="2.6" fill="#ff9fd1"/><circle cx="73" cy="28" r="2.6" fill="#aa9af7"/><circle cx="82" cy="28" r="2.6" fill="#81f7ee"/><path d="m101 59-13 11 13 11m34-22 13 11-13 11m-12-27-11 34" fill="none" stroke="#9aefff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M169 57h54m-54 12h34m-34 12h48m-48 12h27" stroke="#ad95ff" stroke-width="3" stroke-linecap="round"/></svg></div>
           <div class="proj-tag">full-stack</div>
           <h3>Full-stack task manager</h3>
           <ul>
@@ -371,7 +478,7 @@
           </div>
         </div>
 
-        <div class="proj-card reveal">
+        <div class="proj-card reveal"><div class="project-art art-ux" aria-hidden="true"><svg viewBox="0 0 300 130"><rect x="61" y="15" width="179" height="103" rx="11" fill="#281e4a" stroke="#f2a0e1"/><path d="M61 38h179" stroke="#b67bbc"/><rect x="76" y="25" width="57" height="4" rx="2" fill="#eac0fa"/><rect x="184" y="23" width="41" height="8" rx="4" fill="#ba91f3"/><g fill="#74518c"><rect x="77" y="53" width="42" height="47" rx="5"/><rect x="129" y="53" width="42" height="47" rx="5"/><rect x="181" y="53" width="42" height="47" rx="5"/></g><path d="M84 64h24m-24 9h18m34-9h24m-24 9h18m35-9h24m-24 9h18" stroke="#f2baf3" stroke-width="2" stroke-linecap="round"/><circle cx="213" cy="89" r="5" fill="#86f5d4"/></svg></div>
           <div class="proj-tag">ux + front-end · concept</div>
           <h3>FocusFlow — simple task planner</h3>
           <ul>
@@ -381,6 +488,7 @@
           <div class="proj-stack">
             <span class="chip">UX</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
           </div>
+          <a class="project-cta" href="projects/focusflow/index.html">Try FocusFlow</a>
         </div>
       </div>
     </div>
@@ -465,7 +573,7 @@
     <div class="wrap">
       <div class="contact-box reveal">
         <h2>Let's build something.</h2>
-        <p>Open to Graduate Engineer Trainee and Associate Software Developer roles — reach out directly.</p>
+        <p>Open to early-career UX development, AI engineering, and full-stack development roles.</p>
         <div class="contact-links">
           <a href="mailto:tharunsrikrishna05@gmail.com">Email</a>
           <a href="tel:+919121077055">+91 91210 77055</a>
@@ -480,32 +588,45 @@
 <footer>Vootla Tharun Sri Krishna — built 2026</footer>
 
 <script>
-  // mobile nav toggle
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
-  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
-
-  // scroll reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
-
-  // active nav link on scroll
-  const sections = document.querySelectorAll('section[id]');
-  const navA = document.querySelectorAll('.nav-links a');
-  const navObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navA.forEach(a => a.classList.remove('active'));
-        const link = document.querySelector('.nav-links a[href="#' + entry.target.id + '"]');
-        if (link) link.classList.add('active');
-      }
-    });
-  }, { rootMargin: '-40% 0px -50% 0px' });
-  sections.forEach(s => navObs.observe(s));
+const menuButton = document.querySelector('#navToggle');
+const menu = document.querySelector('#navLinks');
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+}
+menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { setMenu(false); menuButton.focus(); } });
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+if ('IntersectionObserver' in window && !reduced.matches) {
+  const reveals = new IntersectionObserver((entries, current) => entries.forEach(({target,isIntersecting}) => {
+    if(isIntersecting){target.classList.add('in');current.unobserve(target);}
+  }),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el => reveals.observe(el));
+  document.documentElement.classList.add('js-motion');
+}
+const scene = document.querySelector('#hero-scene');
+const motion = document.querySelector('#motion-toggle');
+const canTilt = matchMedia('(pointer:fine) and (hover:hover)');
+function resetTilt(){scene.style.setProperty('--rx','0deg');scene.style.setProperty('--ry','0deg');}
+function updateMotionControl(){motion.hidden = reduced.matches;if(reduced.matches) resetTilt();}
+motion.addEventListener('click', () => {
+  const paused = document.body.classList.toggle('motion-paused');
+  motion.textContent = paused ? 'Resume motion' : 'Pause motion';
+  motion.setAttribute('aria-pressed', String(paused));
+  if(paused) resetTilt();
+});
+updateMotionControl();
+reduced.addEventListener?.('change',updateMotionControl);
+scene.addEventListener('pointermove', event => {
+  if (reduced.matches || !canTilt.matches || document.body.classList.contains('motion-paused')) return;
+  const r = scene.getBoundingClientRect();
+  const x = (event.clientX-r.left)/r.width-.5;
+  const y = (event.clientY-r.top)/r.height-.5;
+  scene.style.setProperty('--rx',(-y*8).toFixed(2)+'deg');
+  scene.style.setProperty('--ry',(x*10).toFixed(2)+'deg');
+});
+scene.addEventListener('pointerleave',resetTilt);
 </script>
 
 </body>
