@@ -1,5 +1,5 @@
 
-/* Real-time coastal world; CC0 VRoid HairSample_Male and Poly Haven Aerial Beach 01. */
+/* Real-time coastal world; CC0 Poly Haven Aerial Beach 01. */
 const host=document.querySelector('.lighthouse-landscape');
 const section=document.getElementById('lighthouse');
 if(host&&section) start().catch(err=>{console.warn('Coast 3D unavailable; retaining illustrated fallback.',err);document.documentElement.classList.remove('coast-real-ready','walking-coast-ready');document.querySelector('.walking-coast-world')?.remove()});
@@ -65,52 +65,13 @@ async function start(){
  const bladeGeo=new T.ConeGeometry(.075,.85,3);bladeGeo.translate(0,.425,0);const grassMesh=new T.InstancedMesh(bladeGeo,mat(0x758c4e),mobile?1400:3500);
  for(let i=0;i<grassMesh.count;i++){const z=-77+rand()*115,x=shore(z)+8+rand()*37,s=.45+rand()*.95;dummy.position.set(x,nearWalk(x,z)?-20:height(x,z),z);dummy.rotation.set((rand()-.5)*.4,rand()*6,(rand()-.5)*.45);dummy.scale.set(s,s,s);dummy.updateMatrix();grassMesh.setMatrixAt(i,dummy.matrix);shade.setRGB(.55+rand()*.25,.65+rand()*.25,.35+rand()*.17);grassMesh.setColorAt(i,shade)}scene.add(grassMesh);
 
- // A terrain-conforming sandy trail and articulated third-person character.
+ // A terrain-conforming sandy trail for first-person exploration.
  const verts=[],inds=[];for(let i=0;i<=160;i++){const t=i/160,v=walkPoint(t),d=walkCurve.getTangentAt(t),side=new T.Vector3(-d.z,0,d.x).normalize();for(const k of [-1,1]){const x=v.x+side.x*k*.57,z=v.z+side.z*k*.57;verts.push(x,height(x,z)+.045,z)}if(i<160){const a=i*2;inds.push(a,a+2,a+1,a+1,a+2,a+3)}}
  const trailGeo=new T.BufferGeometry();trailGeo.setAttribute('position',new T.Float32BufferAttribute(verts,3));trailGeo.setIndex(inds);trailGeo.computeVertexNormals();const trail=new T.Mesh(trailGeo,new T.MeshStandardMaterial({color:0xc9ad81,roughness:1,side:T.DoubleSide}));trail.receiveShadow=true;scene.add(trail);
- const walker=new T.Group(),rig=new T.Group();walker.add(rig);scene.add(walker);
- const jacket=mat(0x274c51),pants=mat(0x4a5047),shoes=mat(0x332c25),skin=mat(0xa97852),hair=mat(0x2a211b),bag=mat(0x8a684a),trim=mat(0x2c3330);
- function mesh(parent,geo,m,x,y,z){const a=new T.Mesh(geo,m);a.position.set(x,y,z);a.castShadow=!mobile;a.receiveShadow=true;parent.add(a);return a}
- function ell(p,m,x,y,z,sx,sy,sz){const a=mesh(p,new T.SphereGeometry(1,16,12),m,x,y,z);a.scale.set(sx,sy,sz);return a}
- function tube(p,m,r1,r2,l,x,y,z){return mesh(p,new T.CylinderGeometry(r1,r2,l,14),m,x,y,z)}
- tube(rig,jacket,.22,.16,.47,0,1.25,0).scale.z=.66;
- ell(rig,jacket,0,1.44,0,.235,.12,.14);ell(rig,pants,0,.99,0,.175,.13,.12);
- tube(rig,skin,.065,.078,.12,0,1.53,0);ell(rig,skin,0,1.69,-.016,.112,.15,.105);ell(rig,hair,0,1.76,.012,.116,.094,.108);
- ell(rig,skin,-.109,1.69,0,.019,.035,.023);ell(rig,skin,.109,1.69,0,.019,.035,.023);
- mesh(rig,new T.BoxGeometry(.28,.34,.16),bag,0,1.25,.17).rotation.x=-.07;ell(rig,bag,0,1.41,.17,.145,.075,.085);mesh(rig,new T.BoxGeometry(.24,.035,.022),trim,0,1.19,.258);
- const limbs=[];for(const sign of [-1,1]){
-   const hip=new T.Group();hip.position.set(sign*.09,.96,0);rig.add(hip);tube(hip,pants,.095,.071,.43,0,-.21,0);ell(hip,pants,0,-.423,0,.072,.076,.075);
-   const knee=new T.Group();knee.position.y=-.43;hip.add(knee);tube(knee,pants,.067,.044,.40,0,-.20,0);ell(knee,shoes,0,-.43,-.075,.065,.065,.15);
-   const shoulder=new T.Group();shoulder.position.set(sign*.218,1.40,0);shoulder.rotation.z=sign*.12;rig.add(shoulder);tube(shoulder,jacket,.075,.05,.28,0,-.14,0);
-   const elbow=new T.Group();elbow.position.y=-.28;shoulder.add(elbow);tube(elbow,jacket,.05,.038,.24,0,-.12,0);ell(elbow,skin,0,-.255,0,.043,.068,.046);
-   mesh(rig,new T.BoxGeometry(.035,.36,.018),bag,sign*.12,1.30,-.095).rotation.z=sign*.12;limbs.push({sign,hip,knee,shoulder,elbow});
- }
- const shadow=new T.Mesh(new T.CircleGeometry(.42,28),new T.MeshBasicMaterial({color:0x203736,transparent:true,opacity:.19,depthWrite:false}));shadow.rotation.x=-Math.PI/2;scene.add(shadow);
  const checkpoints=['lighthouse','intro','projects','video-demos','focusflow-case','about','experience','contact'].map(id=>document.getElementById(id)).filter(Boolean);
  function scrollProgress(){const h=innerHeight||800,anchor=h*.38,ys=checkpoints.map(n=>n.getBoundingClientRect().top);if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)return 1;let a=0;while(a<ys.length-1&&ys[a+1]<=anchor)a++;if(a===ys.length-1)return 1;let frac=T.MathUtils.clamp((anchor-ys[a])/Math.max(1,ys[a+1]-ys[a]),0,1);if(a===0)frac=T.MathUtils.clamp(scrollY/Math.max(1,ys[1]+scrollY-anchor),0,1);return (a+frac)/Math.max(1,ys.length-1)}
- let walkP=scrollProgress(),lastP=walkP,stride=0,walkBlend=0;
+ let walkP=scrollProgress();
 
- // VRoid HairSample_Male (pixiv, CC0), with custom in-place skeletal walk.
- let anime=null,animeBones={},previousTime=0;
- const assetURL='https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/beta/HairSample_Male.vrm';
- async function loadAnime(){
-   const base='https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/';
-   const [{GLTFLoader},{VRMLoaderPlugin,VRMUtils}]=await Promise.all([import(base+'loaders/GLTFLoader.js'),import('https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@2.1.2/lib/three-vrm.module.js')]);
-   const loader=new GLTFLoader();loader.register(parser=>new VRMLoaderPlugin(parser));
-   const gltf=await loader.loadAsync(assetURL),vrm=gltf.userData.vrm;if(!vrm?.humanoid)throw Error('No VRM humanoid');
-   VRMUtils.rotateVRM0(vrm);
-   const model=vrm.scene;model.updateMatrixWorld(true);
-   const box=new T.Box3().setFromObject(model),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());
-   if(!Number.isFinite(size.y)||size.y<.1)throw Error('Invalid avatar bounds');
-   const scale=1.79/size.y, mount=new T.Group();mount.rotation.y=Math.PI;
-   model.scale.multiplyScalar(scale);
-   const offset=new T.Group();offset.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);offset.add(model);mount.add(offset);
-   model.traverse(o=>{if(o.isMesh){o.castShadow=!mobile;o.receiveShadow=false;o.frustumCulled=false;}});
-   for(const name of ['hips','spine','chest','neck','head','leftUpperArm','rightUpperArm','leftLowerArm','rightLowerArm','leftUpperLeg','rightUpperLeg','leftLowerLeg','rightLowerLeg','leftFoot','rightFoot']){const b=vrm.humanoid.getNormalizedBoneNode(name);if(b)animeBones[name]=b;}
-   if(!animeBones.leftUpperLeg||!animeBones.rightUpperLeg||!animeBones.leftUpperArm||!animeBones.rightUpperArm)throw Error('Missing leg/arm bones');
-   walker.add(mount);anime={vrm,mount};rig.visible=false;document.documentElement.dataset.walkerModel='vrm-anime';dirty=true;
- }
- document.documentElement.dataset.walkerModel='loading';loadAnime().catch(err=>{console.warn('Anime asset unavailable; retaining animated fallback.',err);document.documentElement.dataset.walkerModel='fallback';});
  let pointerX=0,pointerY=0,visible=true,frame=0,dirty=true,last=0;const clock=new T.Clock();
  section.addEventListener('pointermove',e=>{const r=section.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5;dirty=true},{passive:true});
  section.addEventListener('pointerleave',()=>{pointerX=pointerY=0;dirty=true});
@@ -119,34 +80,14 @@ async function start(){
  function render(t){
  const target=scrollProgress();walkP=reduce.matches?target:T.MathUtils.lerp(walkP,target,.18);if(Math.abs(walkP-target)<.00005)walkP=target;
  const v=walkPoint(walkP),d=walkCurve.getTangentAt(walkP).normalize(),right=new T.Vector3(-d.z,0,d.x).normalize();
- const delta=(walkP-lastP)*walkCurve.getLength();lastP=walkP;stride+=delta*10.8;walkBlend=reduce.matches?0:T.MathUtils.lerp(walkBlend,Math.min(1,Math.abs(delta)*25),.24);
- walker.position.copy(v);walker.rotation.y=Math.atan2(-d.x,-d.z);rig.position.y=Math.abs(Math.sin(stride))*walkBlend*.038;rig.rotation.z=Math.cos(stride)*walkBlend*.032;
- for(const {sign,hip,knee,shoulder,elbow} of limbs){const phase=stride+(sign===1?Math.PI:0);hip.rotation.x=Math.sin(phase)*.48*walkBlend;knee.rotation.x=Math.max(0,-Math.sin(phase))*.62*walkBlend;shoulder.rotation.x=-Math.sin(phase)*.38*walkBlend;elbow.rotation.x=-.14-.18*walkBlend}
-
- if(anime){
-   const dt=reduce.matches?0:Math.min(.08,Math.max(0,t-previousTime)),p=stride,w=walkBlend;
-   const pose=(n,x=0,y=0,z=0)=>{if(animeBones[n])animeBones[n].rotation.set(x,y,z)};
-   // Relax the default T pose, then alternate opposing arm and leg swings.
-   pose('leftUpperArm',-.40*Math.sin(p)*w,0,-1.37);
-   pose('rightUpperArm',.40*Math.sin(p)*w,0,1.37);
-   pose('leftLowerArm',-.18-.14*w,0,-.08);
-   pose('rightLowerArm',-.18-.14*w,0,.08);
-   pose('leftUpperLeg',.48*Math.sin(p)*w,0,.025);
-   pose('rightUpperLeg',-.48*Math.sin(p)*w,0,-.025);
-   pose('leftLowerLeg',Math.max(0,-Math.sin(p))*.65*w);
-   pose('rightLowerLeg',Math.max(0,Math.sin(p))*.65*w);
-   pose('leftFoot',-.14*Math.sin(p)*w);pose('rightFoot',.14*Math.sin(p)*w);
-   pose('hips',0,.035*Math.cos(p)*w,.025*Math.sin(p)*w);
-   pose('spine',.04,-.045*Math.cos(p)*w,-.018*Math.sin(p)*w);
-   pose('head',-.025,.02*Math.sin(t*.9),0);
-   anime.mount.position.y=Math.abs(Math.sin(p))*w*.034;
-   anime.vrm.update(dt);
- }
- previousTime=t;
- shadow.position.set(v.x,v.y+.045,v.z);
- const narrow=camera.aspect<.9,behind=narrow?4.2:4.9,side=narrow?-.65:-2.1;
- camera.position.copy(v).addScaledVector(d,-behind).addScaledVector(right,side+(reduce.matches?0:pointerX*.30));camera.position.y=v.y+(narrow?2.25:2.55)+Math.abs(Math.sin(stride))*walkBlend*.025;
- const look=v.clone().addScaledVector(d,narrow?4.8:6.7).addScaledVector(right,narrow?0:-3.4);look.y=v.y+(narrow?1.85:1.95);camera.lookAt(look);
+ // First-person camera: the visitor follows the trail without a visible avatar.
+ const narrow=camera.aspect<.9;
+ camera.position.copy(v).addScaledVector(right,reduce.matches?0:pointerX*.20);
+ camera.position.y=v.y+1.72;
+ const ahead=walkPoint(Math.min(1,walkP+.075));
+ if(walkP>.93){ahead.copy(v).addScaledVector(d,4.5);}
+ ahead.y=v.y+(walkP>.85?3.8:1.85);
+ camera.lookAt(ahead);
  sky.position.copy(camera.position);sky.material.uniforms.time.value=t;seaMat.uniforms.time.value=t;beamRig.rotation.y=t*.24+1.2;renderer.render(scene,camera);
  const marker=document.querySelector('.walking-progress-value');if(marker)marker.textContent=Math.round(walkP*100)+'%';document.documentElement.style.setProperty('--walking-progress',walkP.toFixed(4));
  }
