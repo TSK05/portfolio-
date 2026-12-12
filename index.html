@@ -184,6 +184,76 @@ html.entrance-arrival .lighthouse-copy{animation:lh-arrival 1.1s both cubic-bezi
 .coast-real-ready .coast-hero-scene svg{visibility:hidden}
 @media(max-width:760px){.coast-real-ready .lighthouse-overlay{background:linear-gradient(0deg,#103c46ed 0%,#103c4699 35%,transparent 76%)}}
 @media(prefers-reduced-motion:reduce){.lighthouse-landscape .real-coast-canvas{transition:none}}
+</style><style id="walking-coast-styles">
+/* Walkable portfolio: the entire interior shares one live 3D environment. */
+.walking-coast-world{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .6s;background:#8bb7ba}
+.walking-coast-world canvas{display:block;width:100%;height:100%}
+.walking-coast-ready .walking-coast-world{opacity:1}
+.walking-coast-ready body::before,.walking-coast-ready body::after{visibility:hidden}
+.walking-coast-ready .lighthouse-arrival{background:transparent;border:0;box-shadow:none;min-height:calc(100svh - 92px);margin-bottom:20px}
+.walking-coast-ready .lighthouse-landscape{visibility:hidden}
+.walking-coast-ready .lighthouse-overlay{background:linear-gradient(90deg,#103c46ca,#103c4645 43%,transparent 69%);border-radius:0 0 26px 26px}
+.walking-coast-ready .lighthouse-copy{max-width:52%;padding:clamp(20px,4vw,62px)}
+.walking-coast-ready .lighthouse-copy h2{font-size:clamp(58px,8.5vw,125px)}
+.walking-coast-ready .lighthouse-landmark{bottom:58px}
+.walking-coast-ready .journey-dock{top:76px;min-height:0}
+.walking-coast-ready .hero,.walking-coast-ready #projects,.walking-coast-ready #about,.walking-coast-ready main .coast-break{width:55%;margin-left:0;margin-right:auto}
+.walking-coast-ready .hero{grid-template-columns:1fr;padding:44px 0;min-height:75vh}
+.walking-coast-ready .hero-art{display:none}
+.walking-coast-ready .hero-copy{background:rgba(255,250,237,.93);padding:clamp(20px,3vw,42px)}
+.walking-coast-ready .hero h1{font-size:clamp(46px,5.8vw,89px)}
+.walking-coast-ready #projects.shore-work,.walking-coast-ready .profile{border:0;padding-top:35px;padding-bottom:45px}
+.walking-coast-ready .sectionhead{flex-wrap:wrap}
+.walking-coast-ready .sectionhead h2,.walking-coast-ready .profile h2{font-size:clamp(37px,4.3vw,64px)}
+.walking-coast-ready .shore-gate{min-height:330px;grid-template-columns:1fr}
+.walking-coast-ready .shore-copy{grid-row:2;padding:15px 24px 23px;gap:9px}
+.walking-coast-ready .shore-art{grid-row:1;height:150px;min-height:110px;margin:15px 24px 0}
+.walking-coast-ready .shore-art svg{max-width:190px}
+.walking-coast-ready .shore-art:before{width:170px}
+.walking-coast-ready .shore-title{font-size:clamp(36px,4vw,60px);max-width:14ch}
+.walking-coast-ready .shore-gate:after{background:linear-gradient(0deg,#071923fa,#071923d9 45%,transparent 96%)}
+.walking-coast-ready .shore-content>.feature,.walking-coast-ready .shore-content>.demo-card{display:grid;grid-template-columns:1fr}
+.walking-coast-ready .shore-content>.project>summary{display:flex;flex-direction:column;align-items:flex-start}
+.walking-coast-ready .shore-content>.project>summary .art{height:160px;width:100%}
+.walking-coast-ready .casegrid{grid-template-columns:1fr}
+.walking-coast-ready .profile{grid-template-columns:1fr;gap:20px}
+.walking-coast-ready .profile .entry{background:rgba(255,250,237,.94)}
+.walking-coast-ready .profile>div:first-child{background:rgba(255,250,237,.94)}
+.walking-coast-ready .contact{background:transparent;border:0;padding:60px 0 35px}
+.walking-coast-ready .contact>.wrap{max-width:1320px;width:90%;background:transparent}
+.walking-coast-ready .contact>.wrap>*{position:relative}
+.walking-coast-ready .contact>.wrap{display:flex;flex-direction:column;align-items:flex-start}
+.walking-coast-ready .contact>.wrap h2,.walking-coast-ready .contact>.wrap p,.walking-coast-ready .contact>.wrap .actions,.walking-coast-ready .contact>.wrap .footrow,.walking-coast-ready .contact>.wrap>.meta,.walking-coast-ready .contact>.wrap>.tour-chapter,.walking-coast-ready .contact>.wrap>.tour-button{width:min(55%,660px);max-width:none;background:#123c46ee;border-radius:12px;padding:16px 21px;margin:0}
+.walking-coast-ready .contact>.wrap h2{font-size:clamp(42px,5vw,77px);padding-block:25px}
+.walking-coast-ready .contact>.wrap .actions,.walking-coast-ready .contact>.wrap .footrow{margin-top:10px}
+.walking-coast-ready .contact>.wrap>.tour-button{width:auto;padding:10px 14px;margin:9px 0}
+.walking-hud{position:fixed;right:5%;bottom:23px;z-index:8;display:none;flex-direction:column;gap:5px;width:min(35vw,300px);padding:13px 16px;background:#123c46d9;border:1px solid #cce9d7a3;border-radius:13px;color:#fff5df;pointer-events:none;backdrop-filter:blur(8px);font-family:'Trebuchet MS',Arial,sans-serif}
+.walking-coast-ready .walking-hud{display:flex}
+.entrance-lock .walking-hud{visibility:hidden}
+.walking-hud-line{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 10px/1.5 monospace;letter-spacing:.09em;color:#d3eee0}
+.walking-progress-value{font-size:12px;color:#fff6e1;font-variant-numeric:tabular-nums}
+.walking-hud-track{height:4px;background:#b2dacc4d;overflow:hidden;border-radius:99px}
+.walking-hud-track i{display:block;width:calc(var(--walking-progress,0)*100%);height:100%;background:#b9e7cf}
+.walking-hud small{font-size:11px;color:#def1e5}
+@media(max-width:760px){
+.walking-coast-ready .lighthouse-arrival{min-height:calc(100svh - 75px);align-items:end}
+.walking-coast-ready .lighthouse-overlay{background:linear-gradient(0deg,#103c46f2 0%,#103c469c 32%,transparent 70%)}
+.walking-coast-ready .lighthouse-copy{max-width:100%;padding:24px 17px 52px}
+.walking-coast-ready .lighthouse-copy h2{font-size:clamp(60px,14vw,89px)}
+.walking-coast-ready .lighthouse-landmark{bottom:auto;top:10px}
+.walking-coast-ready .journey-dock{top:67px}
+.walking-coast-ready .hero,.walking-coast-ready #projects,.walking-coast-ready #about,.walking-coast-ready main .coast-break{width:100%}
+.walking-coast-ready .hero{min-height:70vh;padding-top:35vh;padding-bottom:28px}
+.walking-coast-ready .shore-stop{margin-top:28vh}
+.walking-coast-ready .shore-gate{min-height:330px}
+.walking-coast-ready .hero h1{font-size:clamp(43px,11vw,76px)}
+.walking-coast-ready .profile{padding-top:28vh}
+.walking-coast-ready .contact{padding-top:35vh;padding-bottom:85px}
+.walking-coast-ready .contact>.wrap h2,.walking-coast-ready .contact>.wrap p,.walking-coast-ready .contact>.wrap .actions,.walking-coast-ready .contact>.wrap .footrow,.walking-coast-ready .contact>.wrap>.meta,.walking-coast-ready .contact>.wrap>.tour-chapter{width:100%}
+.walking-hud{right:4%;bottom:12px;width:92%;max-width:320px;padding:9px 12px}
+.walking-hud small{display:none}
+}
+@media(prefers-reduced-motion:reduce){.walking-coast-world{transition:none}}
 </style></head><body><a class="skip" href="#main-content">Skip to content</a><header class="wrap"><nav aria-label="Primary"><a class="brand" href="#main-content" aria-label="Tharun Sri Krishna, home"><b class="mark">ts.</b><b class="brandname">Tharun Sri Krishna</b></a><span><a href="#projects">Work</a><a href="#about">About</a><a class="navcontact" href="#contact">Contact</a></span></nav></header>
 <main id="main-content"><div class="wrap"><section id="lighthouse" class="lighthouse-arrival" aria-labelledby="lighthouse-title">
 <div class="lighthouse-landscape" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -219,7 +289,7 @@ html.entrance-arrival .lighthouse-copy{animation:lh-arrival 1.1s both cubic-bezi
 <g class="lh-beam"><path d="M1068 218L-140 98 -140 359Z" fill="url(#lhBeam)"/><circle cx="1072" cy="219" r="13" fill="#fff5c7" opacity=".78"/></g>
 <g fill="#335d54" opacity=".8"><path d="M871 552l-12-47-11 47h-5l16-66 17 66z"/><path d="M1190 520l-11-44-10 44h-4l14-60 15 60z"/><path d="M1322 579l-15-56-13 56h-5l18-72 21 72z"/></g>
 </svg></div>
-<div class="lighthouse-overlay"></div><div class="lighthouse-copy"><span class="lighthouse-eyebrow">TSK / THE COASTAL JOURNEY</span><span class="lighthouse-compass" aria-hidden="true">✦</span><h2 id="lighthouse-title" tabindex="-1">Follow<br>the <em>light.</em></h2><p>A journey along the coast, from ideas and design to working software. Scroll to discover each part of my portfolio.</p><a class="lighthouse-start" href="#intro">Begin the journey <span aria-hidden="true">↓</span></a><span class="lighthouse-hint">SCROLL DOWN TO EXPLORE · UP TO RETURN</span></div>
+<div class="lighthouse-overlay"></div><div class="lighthouse-copy"><span class="lighthouse-eyebrow">TSK / THE COASTAL JOURNEY</span><span class="lighthouse-compass" aria-hidden="true">✦</span><h2 id="lighthouse-title" tabindex="-1">Follow<br>the <em>light.</em></h2><p>Walk along the beach toward the lighthouse. Each step reveals a new part of my story, projects and experience.</p><a class="lighthouse-start" href="#intro">Start walking <span aria-hidden="true">↓</span></a><span class="lighthouse-hint">SCROLL DOWN TO EXPLORE · UP TO RETURN</span></div>
 <div class="lighthouse-landmark" aria-hidden="true"><span>01 / THE LIGHTHOUSE</span><span>COASTLINE · PORTFOLIO 2026</span></div>
 </section><section class="hero" aria-labelledby="intro-title"><div class="hero-copy"><div class="availability"><span></span> Available for early-career opportunities</div><p class="hello">Hello, I'm</p><h1 id="intro-title">Tharun<br>Sri Krishna<span>.</span></h1><p class="role-line">UI/UX designer <span>·</span> Creative developer</p><p class="intro">A computer science graduate exploring how thoughtful interfaces, motion and software can make digital experiences feel more human.</p><div class="actions"><a class="button" href="#projects">Explore my work ↘</a><a href="mailto:tharunsrikrishna05@gmail.com" class="outline-link">Get in touch ↗</a></div><div class="hero-social"><a href="https://www.linkedin.com/in/tsk2k4/">LinkedIn ↗</a><a href="https://github.com/TSK05">GitHub ↗</a></div></div><div class="hero-art" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orbit-ring ring1"></div><div class="orbit-ring ring2"></div><div class="art-mark">t<span>sk.</span></div><div class="art-caption"><span>DESIGN / CODE / MOTION</span><span>2026</span></div></div></section>
 <section class="work" id="projects"><div class="sectionhead"><div><span class="kicker section-index">01 / SELECTED PROJECTS</span><h2>Designed to work.</h2></div><span class="meta">4 projects + 2 video demos</span></div><article class="feature" id="project-focusflow"><div class="stage" aria-hidden="true"><div class="sheet"><small>FocusFlow / Personal planner</small><b>Today’s tasks</b><div class="task"><i></i>Sketch the task flow</div><div class="task"><i></i>Review priority labels</div><div class="task"><i></i><s>Map the empty state</s></div></div></div><div class="featurecopy"><span class="kicker">UX design &amp; front-end · Concept</span><h3>FocusFlow</h3><p>A one-screen planner for the small tasks that get buried in notes and messages. Capture a task, give it a priority and see what still needs doing.</p><div class="actions"><a class="button" href="projects/focusflow/index.html">Try the planner</a></div><details class="casenotes" id="case-study"><summary>Read the design decisions</summary><p>I kept task entry beside the list so a student can add work without leaving the page. A due date is optional because even an unscheduled task needs a place to go.</p><p>Priority labels show urgency. Status filters separate unfinished work from completed tasks. Browser storage keeps the list between visits on the same device.</p><p>This self-directed concept still needs usability testing. I’d start by watching a first-time visitor add a task and find it again after marking it complete.</p></details></div></article>
@@ -388,4 +458,4 @@ for(const n of targets){if(reduce.matches){n.style.setProperty('--journey-reveal
 }
 function schedule(){if(!ticking){ticking=true;requestAnimationFrame(update)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);if(reduce.addEventListener)reduce.addEventListener('change',schedule);schedule();
 })();
-</script><script type="module" src="real-coast.js"></script></body></html>
+</script><div class="walking-hud" aria-hidden="true"><div class="walking-hud-line"><span>BEACH WALK / TO THE LIGHTHOUSE</span><span class="walking-progress-value">0%</span></div><div class="walking-hud-track"><i></i></div><small>Scroll down to walk forward · up to retrace your steps</small></div><script type="module" src="real-coast.js"></script></body></html>
