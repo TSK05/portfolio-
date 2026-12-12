@@ -2,7 +2,7 @@
 /* A real-time, procedural coastal world. No stock images or downloaded models. */
 const host=document.querySelector('.lighthouse-landscape');
 const section=document.getElementById('lighthouse');
-if(host&&section) start().catch(err=>{console.warn('Coast 3D unavailable; retaining illustrated fallback.',err);document.documentElement.classList.remove('coast-real-ready');host.querySelector('.real-coast-canvas')?.remove()});
+if(host&&section) start().catch(err=>{console.warn('Coast 3D unavailable; retaining illustrated fallback.',err);document.documentElement.classList.remove('coast-real-ready','walking-coast-ready');document.querySelector('.walking-coast-world')?.remove()});
 async function start(){
  const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -13,7 +13,7 @@ async function start(){
  renderer.shadowMap.enabled=!mobile;renderer.shadowMap.type=T.PCFSoftShadowMap;
  const scene=new T.Scene();scene.fog=new T.FogExp2(0x9ac6cf,.0065);
  const camera=new T.PerspectiveCamera(48,1,.1,650);
- const canvas=renderer.domElement;canvas.className='real-coast-canvas';canvas.setAttribute('aria-hidden','true');host.append(canvas);
+ const canvas=renderer.domElement;canvas.className='real-coast-canvas';canvas.setAttribute('aria-hidden','true');const world=document.createElement('div');world.className='walking-coast-world';world.setAttribute('aria-hidden','true');world.append(canvas);document.body.append(world);
  const sunDir=new T.Vector3(-.62,.31,-.68).normalize();
  const sun=new T.DirectionalLight(0xffe5b7,2.8);sun.position.copy(sunDir).multiplyScalar(100);sun.castShadow=!mobile;
  sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:1,far:190});sun.shadow.bias=-.00025;scene.add(sun);
@@ -49,31 +49,66 @@ async function start(){
  const lamp=new T.PointLight(0xffd995,10,14,2);lamp.position.y=13.9;lighthouse.add(lamp);
  const beam=new T.Mesh(new T.ConeGeometry(11,100,40,1,true),new T.MeshBasicMaterial({color:0xffe6a1,transparent:true,opacity:.075,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending}));beam.rotation.z=-Math.PI/2;beam.position.x=-50;const beamRig=new T.Group();beamRig.position.y=13.9;beamRig.add(beam);lighthouse.add(beamRig);
  // Weathered granite and coastal grass are instanced for efficient rendering.
+ const routeNodes=[[shore(32)+4.5,32],[shore(19)+4.8,19],[shore(5)+5.2,5],[shore(-8)+7,-8],[11.5,-15],[14,-20.1]];
+ const walkCurve=new T.CatmullRomCurve3(routeNodes.map(([x,z])=>new T.Vector3(x,0,z)));
+ function walkPoint(p){const v=walkCurve.getPointAt(T.MathUtils.clamp(p,0,1));v.y=height(v.x,v.z);return v}
+ function nearWalk(x,z){for(let j=0;j<=20;j++){const v=walkCurve.getPoint(j/20);if((v.x-x)**2+(v.z-z)**2<1.7)return true}return false}
  const stoneGeo=new T.IcosahedronGeometry(1,1);const stone=new T.InstancedMesh(stoneGeo,mat(0x8e8876),mobile?170:370);const dummy=new T.Object3D();const shade=new T.Color();
- for(let i=0;i<stone.count;i++){const z=-85+rand()*125,x=shore(z)+.6+rand()*8,s=.15+Math.pow(rand(),2)*1.2;dummy.position.set(x,height(x,z)+s*.22,z);dummy.rotation.set(rand()*2,rand()*6,rand()*2);dummy.scale.set(s*(.8+rand()),s*.6,s*(.8+rand()));dummy.updateMatrix();stone.setMatrixAt(i,dummy.matrix);shade.setRGB(.56+rand()*.15,.53+rand()*.13,.46+rand()*.12);stone.setColorAt(i,shade)}stone.castShadow=!mobile;stone.receiveShadow=true;scene.add(stone);
+ for(let i=0;i<stone.count;i++){const z=-85+rand()*125,x=shore(z)+.6+rand()*8,s=.15+Math.pow(rand(),2)*1.2;dummy.position.set(x,nearWalk(x,z)?-20:height(x,z)+s*.22,z);dummy.rotation.set(rand()*2,rand()*6,rand()*2);dummy.scale.set(s*(.8+rand()),s*.6,s*(.8+rand()));dummy.updateMatrix();stone.setMatrixAt(i,dummy.matrix);shade.setRGB(.56+rand()*.15,.53+rand()*.13,.46+rand()*.12);stone.setColorAt(i,shade)}stone.castShadow=!mobile;stone.receiveShadow=true;scene.add(stone);
  const bladeGeo=new T.ConeGeometry(.075,.85,3);bladeGeo.translate(0,.425,0);const grassMesh=new T.InstancedMesh(bladeGeo,mat(0x758c4e),mobile?1400:3500);
- for(let i=0;i<grassMesh.count;i++){const z=-77+rand()*115,x=shore(z)+8+rand()*37,s=.45+rand()*.95;dummy.position.set(x,height(x,z),z);dummy.rotation.set((rand()-.5)*.4,rand()*6,(rand()-.5)*.45);dummy.scale.set(s,s,s);dummy.updateMatrix();grassMesh.setMatrixAt(i,dummy.matrix);shade.setRGB(.55+rand()*.25,.65+rand()*.25,.35+rand()*.17);grassMesh.setColorAt(i,shade)}scene.add(grassMesh);
- // A sand path winds from foreground to the lighthouse.
- const points=[];for(let i=0;i<=60;i++){const t=i/60,z=28+(lz-28)*t,x=17+Math.sin(t*5)*3+(lx-17)*t;points.push(new T.Vector3(x,height(x,z)+.045,z))}
- const path=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points),60,.42,8,false),mat(0xd4b78d));path.scale.y=1;path.receiveShadow=true;scene.add(path);
+ for(let i=0;i<grassMesh.count;i++){const z=-77+rand()*115,x=shore(z)+8+rand()*37,s=.45+rand()*.95;dummy.position.set(x,nearWalk(x,z)?-20:height(x,z),z);dummy.rotation.set((rand()-.5)*.4,rand()*6,(rand()-.5)*.45);dummy.scale.set(s,s,s);dummy.updateMatrix();grassMesh.setMatrixAt(i,dummy.matrix);shade.setRGB(.55+rand()*.25,.65+rand()*.25,.35+rand()*.17);grassMesh.setColorAt(i,shade)}scene.add(grassMesh);
+
+ // A terrain-conforming sandy trail and articulated third-person character.
+ const verts=[],inds=[];for(let i=0;i<=160;i++){const t=i/160,v=walkPoint(t),d=walkCurve.getTangentAt(t),side=new T.Vector3(-d.z,0,d.x).normalize();for(const k of [-1,1]){const x=v.x+side.x*k*.57,z=v.z+side.z*k*.57;verts.push(x,height(x,z)+.045,z)}if(i<160){const a=i*2;inds.push(a,a+2,a+1,a+1,a+2,a+3)}}
+ const trailGeo=new T.BufferGeometry();trailGeo.setAttribute('position',new T.Float32BufferAttribute(verts,3));trailGeo.setIndex(inds);trailGeo.computeVertexNormals();const trail=new T.Mesh(trailGeo,new T.MeshStandardMaterial({color:0xc9ad81,roughness:1,side:T.DoubleSide}));trail.receiveShadow=true;scene.add(trail);
+ const walker=new T.Group(),rig=new T.Group();walker.add(rig);scene.add(walker);
+ const jacket=mat(0x274c51),pants=mat(0x4a5047),shoes=mat(0x332c25),skin=mat(0xa97852),hair=mat(0x2a211b),bag=mat(0x8a684a),trim=mat(0x2c3330);
+ function mesh(parent,geo,m,x,y,z){const a=new T.Mesh(geo,m);a.position.set(x,y,z);a.castShadow=!mobile;a.receiveShadow=true;parent.add(a);return a}
+ function ell(p,m,x,y,z,sx,sy,sz){const a=mesh(p,new T.SphereGeometry(1,16,12),m,x,y,z);a.scale.set(sx,sy,sz);return a}
+ function tube(p,m,r1,r2,l,x,y,z){return mesh(p,new T.CylinderGeometry(r1,r2,l,14),m,x,y,z)}
+ tube(rig,jacket,.22,.16,.47,0,1.25,0).scale.z=.66;
+ ell(rig,jacket,0,1.44,0,.235,.12,.14);ell(rig,pants,0,.99,0,.175,.13,.12);
+ tube(rig,skin,.065,.078,.12,0,1.53,0);ell(rig,skin,0,1.69,-.016,.112,.15,.105);ell(rig,hair,0,1.76,.012,.116,.094,.108);
+ ell(rig,skin,-.109,1.69,0,.019,.035,.023);ell(rig,skin,.109,1.69,0,.019,.035,.023);
+ mesh(rig,new T.BoxGeometry(.28,.34,.16),bag,0,1.25,.17).rotation.x=-.07;ell(rig,bag,0,1.41,.17,.145,.075,.085);mesh(rig,new T.BoxGeometry(.24,.035,.022),trim,0,1.19,.258);
+ const limbs=[];for(const sign of [-1,1]){
+   const hip=new T.Group();hip.position.set(sign*.09,.96,0);rig.add(hip);tube(hip,pants,.095,.071,.43,0,-.21,0);ell(hip,pants,0,-.423,0,.072,.076,.075);
+   const knee=new T.Group();knee.position.y=-.43;hip.add(knee);tube(knee,pants,.067,.044,.40,0,-.20,0);ell(knee,shoes,0,-.43,-.075,.065,.065,.15);
+   const shoulder=new T.Group();shoulder.position.set(sign*.218,1.40,0);shoulder.rotation.z=sign*.12;rig.add(shoulder);tube(shoulder,jacket,.075,.05,.28,0,-.14,0);
+   const elbow=new T.Group();elbow.position.y=-.28;shoulder.add(elbow);tube(elbow,jacket,.05,.038,.24,0,-.12,0);ell(elbow,skin,0,-.255,0,.043,.068,.046);
+   mesh(rig,new T.BoxGeometry(.035,.36,.018),bag,sign*.12,1.30,-.095).rotation.z=sign*.12;limbs.push({sign,hip,knee,shoulder,elbow});
+ }
+ const shadow=new T.Mesh(new T.CircleGeometry(.42,28),new T.MeshBasicMaterial({color:0x203736,transparent:true,opacity:.19,depthWrite:false}));shadow.rotation.x=-Math.PI/2;scene.add(shadow);
+ const checkpoints=['lighthouse','intro','projects','video-demos','focusflow-case','about','experience','contact'].map(id=>document.getElementById(id)).filter(Boolean);
+ function scrollProgress(){const h=innerHeight||800,anchor=h*.38,ys=checkpoints.map(n=>n.getBoundingClientRect().top);if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)return 1;let a=0;while(a<ys.length-1&&ys[a+1]<=anchor)a++;if(a===ys.length-1)return 1;let frac=T.MathUtils.clamp((anchor-ys[a])/Math.max(1,ys[a+1]-ys[a]),0,1);if(a===0)frac=T.MathUtils.clamp(scrollY/Math.max(1,ys[1]+scrollY-anchor),0,1);return (a+frac)/Math.max(1,ys.length-1)}
+ let walkP=scrollProgress(),lastP=walkP,stride=0,walkBlend=0;
  let pointerX=0,pointerY=0,visible=true,frame=0,dirty=true,last=0;const clock=new T.Clock();
  section.addEventListener('pointermove',e=>{const r=section.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5;dirty=true},{passive:true});
  section.addEventListener('pointerleave',()=>{pointerX=pointerY=0;dirty=true});
- function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w/h<.9?60:48;camera.updateProjectionMatrix();dirty=true}
- function render(t){const r=section.getBoundingClientRect(),p=T.MathUtils.clamp(-r.top/Math.max(r.height,1),0,1);const isNarrow=camera.aspect<.9;
- const cx=isNarrow?6.5:0, targetX=isNarrow?10.5:1.0;
- camera.position.set(cx+pointerX*(reduce.matches?0:1.6)+p*1.3,9.3+pointerY*(reduce.matches?0:.6)+p*1.9,38-p*5);
- camera.lookAt(targetX,8.8,-24);sky.position.copy(camera.position);sky.material.uniforms.time.value=t;seaMat.uniforms.time.value=t;beamRig.rotation.y=t*.24+1.2;
- renderer.render(scene,camera)}
+ function resize(){const w=Math.max(1,world.clientWidth),h=Math.max(1,world.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w/h<.9?60:48;camera.updateProjectionMatrix();dirty=true}
+
+ function render(t){
+ const target=scrollProgress();walkP=reduce.matches?target:T.MathUtils.lerp(walkP,target,.18);if(Math.abs(walkP-target)<.00005)walkP=target;
+ const v=walkPoint(walkP),d=walkCurve.getTangentAt(walkP).normalize(),right=new T.Vector3(-d.z,0,d.x).normalize();
+ const delta=(walkP-lastP)*walkCurve.getLength();lastP=walkP;stride+=delta*10.8;walkBlend=reduce.matches?0:T.MathUtils.lerp(walkBlend,Math.min(1,Math.abs(delta)*25),.24);
+ walker.position.copy(v);walker.rotation.y=Math.atan2(-d.x,-d.z);rig.position.y=Math.abs(Math.sin(stride))*walkBlend*.038;rig.rotation.z=Math.cos(stride)*walkBlend*.032;
+ for(const {sign,hip,knee,shoulder,elbow} of limbs){const phase=stride+(sign===1?Math.PI:0);hip.rotation.x=Math.sin(phase)*.48*walkBlend;knee.rotation.x=Math.max(0,-Math.sin(phase))*.62*walkBlend;shoulder.rotation.x=-Math.sin(phase)*.38*walkBlend;elbow.rotation.x=-.14-.18*walkBlend}
+ shadow.position.set(v.x,v.y+.045,v.z);
+ const narrow=camera.aspect<.9,behind=narrow?5.6:6.8,side=narrow?-.85:-3.8;
+ camera.position.copy(v).addScaledVector(d,-behind).addScaledVector(right,side+(reduce.matches?0:pointerX*.30));camera.position.y=v.y+(narrow?2.65:3.05)+Math.abs(Math.sin(stride))*walkBlend*.025;
+ const look=v.clone().addScaledVector(d,narrow?6:8.8).addScaledVector(right,narrow?0:-2.6);look.y=v.y+(narrow?2.3:2.15);camera.lookAt(look);
+ sky.position.copy(camera.position);sky.material.uniforms.time.value=t;seaMat.uniforms.time.value=t;beamRig.rotation.y=t*.24+1.2;renderer.render(scene,camera);
+ const marker=document.querySelector('.walking-progress-value');if(marker)marker.textContent=Math.round(walkP*100)+'%';document.documentElement.style.setProperty('--walking-progress',walkP.toFixed(4));
+ }
  resize();render(0);
  // Keep the original illustration available if the GPU context is lost.
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();document.documentElement.classList.remove('coast-real-ready');canvas.style.display='none';cancelAnimationFrame(frame)});
- canvas.addEventListener('webglcontextrestored',()=>{canvas.style.display='';document.documentElement.classList.add('coast-real-ready');dirty=true;loop(performance.now())});
- document.documentElement.classList.add('coast-real-ready');
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();document.documentElement.classList.remove('coast-real-ready','walking-coast-ready');canvas.style.display='none';cancelAnimationFrame(frame)});
+ canvas.addEventListener('webglcontextrestored',()=>{canvas.style.display='';document.documentElement.classList.add('coast-real-ready','walking-coast-ready');dirty=true;loop(performance.now())});
+ document.documentElement.classList.add('coast-real-ready','walking-coast-ready');
  // Reuse the rendered coastal landscape behind the remaining portfolio without an extra GPU canvas.
  try{const snapshot=canvas.toDataURL('image/webp',.78);if(snapshot.length>5000)document.documentElement.style.setProperty('--coast-real-image','url("'+snapshot+'")')}catch(e){}
- if('ResizeObserver'in window)new ResizeObserver(resize).observe(host);else addEventListener('resize',resize);
- if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;dirty=true},{rootMargin:'120px'}).observe(section);
+ if('ResizeObserver'in window)new ResizeObserver(resize).observe(world);else addEventListener('resize',resize);
+ // World persists across all portfolio sections.
  addEventListener('scroll',()=>{dirty=true},{passive:true});
- function loop(now){frame=requestAnimationFrame(loop);if(document.hidden||!visible)return;if(reduce.matches&&!dirty)return;if(now-last<1000/(mobile?30:45))return;last=now;dirty=false;render(reduce.matches?0:clock.getElapsedTime())}frame=requestAnimationFrame(loop);
+ function loop(now){frame=requestAnimationFrame(loop);if(document.hidden||document.documentElement.classList.contains('entrance-lock'))return;if(reduce.matches&&!dirty)return;if(now-last<1000/(mobile?30:45))return;last=now;dirty=false;render(reduce.matches?0:clock.getElapsedTime())}frame=requestAnimationFrame(loop);
 }
