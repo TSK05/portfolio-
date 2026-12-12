@@ -15,3 +15,6 @@ body{display:flex;flex-direction:column;min-height:100vh}.site-footer{margin-top
 @media(max-width:740px){.portal-grid{grid-template-columns:1fr;gap:0}.space{height:240px}.stack{width:min(43%,150px)}.hero h1{font-size:clamp(3.1rem,12.3vw,5rem)}}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:140ms ease-in both page-out}::view-transition-new(root){animation:260ms cubic-bezier(.22,.61,.36,1) both page-in}@keyframes page-out{to{opacity:0;transform:translateY(-5px)}}@keyframes page-in{from{opacity:0;transform:translateY(8px)}}@supports not (view-transition-name:root){main{animation:page-in 220ms ease-out both}}.stack{animation:stack-enter 720ms cubic-bezier(.22,.61,.36,1) both}@keyframes stack-enter{from{opacity:.2;scale:.8;rotate:-17deg}to{opacity:1;scale:1;rotate:0deg}}}
 @media(prefers-reduced-motion:reduce){.stack{animation:none;transition:none}}
+
+/* Personal portfolio brand */
+.brand{flex-shrink:0;gap:10px}.brand-logo{display:block;width:clamp(48px,6vw,64px);height:auto;flex:none;object-fit:contain}.brandname{white-space:nowrap}nav>span{flex-shrink:0}@media(max-width:520px){.brand{gap:8px}.brandname{font-size:.875rem}}@media(max-width:410px){.brandname{display:none}.brand-logo{width:48px}nav>span{gap:clamp(9px,3vw,14px)}}
