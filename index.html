@@ -173,6 +173,17 @@ html.entrance-arrival .lighthouse-copy{animation:lh-arrival 1.1s both cubic-bezi
 #intro,#projects,#video-demos,#focusflow-case,#about,#experience,#contact{scroll-margin-top:145px}
 @media(max-width:760px){.lighthouse-arrival{min-height:clamp(580px,83svh,850px);border-radius:0 0 22px 22px;align-items:end}.lighthouse-landscape svg{width:100%;height:100%;object-position:68% center}.lighthouse-overlay{background:linear-gradient(0deg,#103c46f5 0%,#123f49da 32%,#123f4955 66%,transparent 87%)}.lighthouse-copy{padding:25px 24px 43px;gap:12px}.lighthouse-copy h2{font-size:clamp(64px,14vw,102px)}.lighthouse-copy p{font-size:16px;max-width:32ch}.lighthouse-compass{margin-top:0}.lighthouse-landmark{top:14px;bottom:auto;right:12px;font-size:8px}.journey-dock{top:67px;gap:8px;padding:9px 7px;margin-bottom:15px;overflow:hidden}.journey-dock-title{display:none}.journey-route a{font-size:8px}.journey-route a i{width:17px;height:17px}.journey-route{gap:3px}#intro,#projects,#video-demos,#focusflow-case,#about,#experience,#contact{scroll-margin-top:105px}}
 @media(prefers-reduced-motion:reduce){.lh-beam,.lh-clouds,.lh-water-lines,.lh-foam,html.entrance-arrival .lighthouse-copy{animation:none!important}.lighthouse-landscape svg,.journey-ready .journey-motion{transform:none;translate:none;opacity:1;transition:none}}
+</style><style id="real-coast-styles">
+.lighthouse-landscape .real-coast-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;opacity:0;transition:opacity .65s}
+.coast-real-ready .lighthouse-landscape .real-coast-canvas{opacity:1}
+.coast-real-ready .lighthouse-landscape>svg{visibility:hidden}
+.coast-real-ready .lighthouse-overlay{background:linear-gradient(90deg,rgba(10,36,45,.85) 0%,rgba(10,36,45,.56) 30%,rgba(10,36,45,.06) 68%,transparent 100%)}
+.coast-real-ready body::before{background-image:linear-gradient(rgba(255,250,236,.25),rgba(255,250,236,.25)),var(--coast-real-image,none)}
+.coast-real-ready body::after{opacity:0;animation:none}
+.coast-real-ready .coast-hero-scene{background-image:var(--coast-real-image,none);background-size:cover;background-position:66% center}
+.coast-real-ready .coast-hero-scene svg{visibility:hidden}
+@media(max-width:760px){.coast-real-ready .lighthouse-overlay{background:linear-gradient(0deg,#103c46ed 0%,#103c4699 35%,transparent 76%)}}
+@media(prefers-reduced-motion:reduce){.lighthouse-landscape .real-coast-canvas{transition:none}}
 </style></head><body><a class="skip" href="#main-content">Skip to content</a><header class="wrap"><nav aria-label="Primary"><a class="brand" href="#main-content" aria-label="Tharun Sri Krishna, home"><b class="mark">ts.</b><b class="brandname">Tharun Sri Krishna</b></a><span><a href="#projects">Work</a><a href="#about">About</a><a class="navcontact" href="#contact">Contact</a></span></nav></header>
 <main id="main-content"><div class="wrap"><section id="lighthouse" class="lighthouse-arrival" aria-labelledby="lighthouse-title">
 <div class="lighthouse-landscape" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -377,4 +388,4 @@ for(const n of targets){if(reduce.matches){n.style.setProperty('--journey-reveal
 }
 function schedule(){if(!ticking){ticking=true;requestAnimationFrame(update)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);if(reduce.addEventListener)reduce.addEventListener('change',schedule);schedule();
 })();
-</script></body></html>
+</script><script type="module" src="real-coast.js"></script></body></html>
