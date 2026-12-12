@@ -82,6 +82,39 @@ async function start(){
  const checkpoints=['lighthouse','intro','projects','video-demos','focusflow-case','about','experience','contact'].map(id=>document.getElementById(id)).filter(Boolean);
  function scrollProgress(){const h=innerHeight||800,anchor=h*.38,ys=checkpoints.map(n=>n.getBoundingClientRect().top);if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)return 1;let a=0;while(a<ys.length-1&&ys[a+1]<=anchor)a++;if(a===ys.length-1)return 1;let frac=T.MathUtils.clamp((anchor-ys[a])/Math.max(1,ys[a+1]-ys[a]),0,1);if(a===0)frac=T.MathUtils.clamp(scrollY/Math.max(1,ys[1]+scrollY-anchor),0,1);return (a+frac)/Math.max(1,ys.length-1)}
  let walkP=scrollProgress(),lastP=walkP,stride=0,walkBlend=0;
+ // Casual Walker (tevy, CC0 1.0): textured human, 56-bone rig, baked idle/walk clips.
+ // +Z is the model's forward direction; the original path rig faces -Z.
+ let humanMixer=null,idleAction=null,walkAction=null,previousTime=0,walking=false;
+ const assetURL='https://tevy.dev/models/casual-walker/v1/lod0.glb';
+ const loadHuman=async()=>{
+  const base='https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/';
+  const [{GLTFLoader},{KTX2Loader},{MeshoptDecoder}]=await Promise.all([
+   import(base+'loaders/GLTFLoader.js'),import(base+'loaders/KTX2Loader.js'),import(base+'libs/meshopt_decoder.module.js')
+  ]);
+  const ktx=new KTX2Loader().setTranscoderPath(base+'libs/basis/').detectSupport(renderer);
+  try{
+   const loader=new GLTFLoader().setKTX2Loader(ktx).setMeshoptDecoder(MeshoptDecoder);
+   const gltf=await loader.loadAsync(assetURL);
+   const model=gltf.scene;
+   model.updateMatrixWorld(true);
+   const box=new T.Box3().setFromObject(model),size=box.getSize(new T.Vector3());
+   if(!Number.isFinite(size.y)||size.y<.1)throw Error('Unexpected human model bounds');
+   const scale=1.79/size.y,center=box.getCenter(new T.Vector3());
+   const mount=new T.Group();mount.rotation.y=Math.PI;
+   model.scale.multiplyScalar(scale);model.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);
+   model.traverse(o=>{if(o.isMesh){o.castShadow=!mobile;o.receiveShadow=true;o.frustumCulled=false;}});
+   mount.add(model);
+   const walk=gltf.animations.find(c=>/walk/i.test(c.name)),idle=gltf.animations.find(c=>/idle/i.test(c.name));
+   if(!walk||!idle)throw Error('Human asset is missing walk or idle clips');
+   // Keep locomotion on the existing scroll-controlled route, not root motion.
+   humanMixer=new T.AnimationMixer(model);idleAction=humanMixer.clipAction(idle);walkAction=humanMixer.clipAction(walk);
+   idleAction.play();walkAction.play();walkAction.setEffectiveWeight(0);idleAction.setEffectiveWeight(1);
+   walker.add(mount);rig.visible=false;
+   document.documentElement.dataset.walkerModel='rigged-human';dirty=true;
+  }finally{ktx.dispose()}
+ };
+ document.documentElement.dataset.walkerModel='loading';
+ loadHuman().catch(err=>{console.warn('Detailed human unavailable; using procedural character.',err);document.documentElement.dataset.walkerModel='fallback';});
  let pointerX=0,pointerY=0,visible=true,frame=0,dirty=true,last=0;const clock=new T.Clock();
  section.addEventListener('pointermove',e=>{const r=section.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5;dirty=true},{passive:true});
  section.addEventListener('pointerleave',()=>{pointerX=pointerY=0;dirty=true});
@@ -93,10 +126,19 @@ async function start(){
  const delta=(walkP-lastP)*walkCurve.getLength();lastP=walkP;stride+=delta*10.8;walkBlend=reduce.matches?0:T.MathUtils.lerp(walkBlend,Math.min(1,Math.abs(delta)*25),.24);
  walker.position.copy(v);walker.rotation.y=Math.atan2(-d.x,-d.z);rig.position.y=Math.abs(Math.sin(stride))*walkBlend*.038;rig.rotation.z=Math.cos(stride)*walkBlend*.032;
  for(const {sign,hip,knee,shoulder,elbow} of limbs){const phase=stride+(sign===1?Math.PI:0);hip.rotation.x=Math.sin(phase)*.48*walkBlend;knee.rotation.x=Math.max(0,-Math.sin(phase))*.62*walkBlend;shoulder.rotation.x=-Math.sin(phase)*.38*walkBlend;elbow.rotation.x=-.14-.18*walkBlend}
+ if(humanMixer){
+ const dt=reduce.matches?0:Math.min(.10,Math.max(0,t-previousTime));
+ const speed=dt>0?Math.abs(delta)/dt:0;
+ const moving=!reduce.matches&&Math.abs(delta)>.001;
+ if(moving!==walking){walking=moving;if(moving){walkAction.reset().play();walkAction.setEffectiveWeight(1);idleAction.crossFadeTo(walkAction,.23,false);}else{idleAction.reset().play();idleAction.setEffectiveWeight(1);walkAction.crossFadeTo(idleAction,.25,false);}}
+ walkAction.setEffectiveTimeScale(T.MathUtils.clamp(speed/1.3,.55,2.1));
+ humanMixer.update(dt);
+ }
+ previousTime=t;
  shadow.position.set(v.x,v.y+.045,v.z);
- const narrow=camera.aspect<.9,behind=narrow?5.6:6.8,side=narrow?-.85:-3.8;
- camera.position.copy(v).addScaledVector(d,-behind).addScaledVector(right,side+(reduce.matches?0:pointerX*.30));camera.position.y=v.y+(narrow?2.65:3.05)+Math.abs(Math.sin(stride))*walkBlend*.025;
- const look=v.clone().addScaledVector(d,narrow?6:8.8).addScaledVector(right,narrow?0:-2.6);look.y=v.y+(narrow?2.3:2.15);camera.lookAt(look);
+ const narrow=camera.aspect<.9,behind=narrow?4.4:5.2,side=narrow?-.7:-2.4;
+ camera.position.copy(v).addScaledVector(d,-behind).addScaledVector(right,side+(reduce.matches?0:pointerX*.30));camera.position.y=v.y+(narrow?2.25:2.55)+Math.abs(Math.sin(stride))*walkBlend*.025;
+ const look=v.clone().addScaledVector(d,narrow?4.8:6.7).addScaledVector(right,narrow?0:-3.4);look.y=v.y+(narrow?1.85:1.95);camera.lookAt(look);
  sky.position.copy(camera.position);sky.material.uniforms.time.value=t;seaMat.uniforms.time.value=t;beamRig.rotation.y=t*.24+1.2;renderer.render(scene,camera);
  const marker=document.querySelector('.walking-progress-value');if(marker)marker.textContent=Math.round(walkP*100)+'%';document.documentElement.style.setProperty('--walking-progress',walkP.toFixed(4));
  }
