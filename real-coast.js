@@ -1,5 +1,5 @@
 
-/* A real-time, procedural coastal world. No stock images or downloaded models. */
+/* Real-time coastal world; CC0 VRoid HairSample_Male and Poly Haven Aerial Beach 01. */
 const host=document.querySelector('.lighthouse-landscape');
 const section=document.getElementById('lighthouse');
 if(host&&section) start().catch(err=>{console.warn('Coast 3D unavailable; retaining illustrated fallback.',err);document.documentElement.classList.remove('coast-real-ready','walking-coast-ready');document.querySelector('.walking-coast-world')?.remove()});
@@ -14,12 +14,12 @@ async function start(){
  const scene=new T.Scene();scene.fog=new T.FogExp2(0x9ac6cf,.0065);
  const camera=new T.PerspectiveCamera(48,1,.1,650);
  const canvas=renderer.domElement;canvas.className='real-coast-canvas';canvas.setAttribute('aria-hidden','true');const world=document.createElement('div');world.className='walking-coast-world';world.setAttribute('aria-hidden','true');world.append(canvas);document.body.append(world);
- const sunDir=new T.Vector3(-.62,.31,-.68).normalize();
+ const sunDir=new T.Vector3(-.62,.24,-.68).normalize();
  const sun=new T.DirectionalLight(0xffe5b7,2.8);sun.position.copy(sunDir).multiplyScalar(100);sun.castShadow=!mobile;
  sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:1,far:190});sun.shadow.bias=-.00025;scene.add(sun);
  scene.add(new T.HemisphereLight(0xc6e8ff,0x9a7953,1.7));
  const noiseGLSL='float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float noise2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);} float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise2(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}';
- const sky=new T.Mesh(new T.SphereGeometry(420,40,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{sun:{value:sunDir},time:{value:0}},vertexShader:'varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vDir;uniform vec3 sun;uniform float time;'+noiseGLSL+'void main(){vec3 d=normalize(vDir);float h=max(d.y,0.);vec3 col=mix(vec3(.74,.81,.79),vec3(.16,.43,.65),pow(h,.55));float s=max(dot(d,sun),0.);col+=vec3(.95,.55,.21)*pow(s,18.)*.48;col+=vec3(1.,.83,.54)*pow(s,550.)*2.5;vec2 uv=d.xz/max(d.y+.32,.13);float c=fbm(uv*3.+vec2(time*.003,0.));float cloud=smoothstep(.49,.72,c)*smoothstep(.02,.18,d.y);col=mix(col,vec3(.94,.92,.83),cloud*.7);gl_FragColor=vec4(col,1.); #include <tonemapping_fragment> \n #include <colorspace_fragment> \n}'.replace(' #include','\n#include')}));
+ const sky=new T.Mesh(new T.SphereGeometry(420,40,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{sun:{value:sunDir},time:{value:0}},vertexShader:'varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vDir;uniform vec3 sun;uniform float time;'+noiseGLSL+'void main(){vec3 d=normalize(vDir);float h=max(d.y,0.);vec3 col=mix(vec3(.74,.81,.79),vec3(.16,.43,.65),pow(h,.55));float s=max(dot(d,sun),0.);col+=vec3(1.,.46,.16)*pow(s,14.)*.65;col+=vec3(1.,.83,.54)*pow(s,550.)*2.5;vec2 uv=d.xz/max(d.y+.32,.13);float c=fbm(uv*3.+vec2(time*.003,0.));float cloud=smoothstep(.49,.72,c)*smoothstep(.02,.18,d.y);col=mix(col,vec3(.94,.92,.83),cloud*.7);gl_FragColor=vec4(col,1.); #include <tonemapping_fragment> \n #include <colorspace_fragment> \n}'.replace(' #include','\n#include')}));
  scene.add(sky);
  let seed=9281;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
  function noise(x,z){return Math.sin(x*.19+Math.cos(z*.15))*Math.cos(z*.14)+.45*Math.sin(x*.67+z*.37)+.18*Math.cos(x*1.7-z*.91)}
@@ -30,9 +30,16 @@ async function start(){
  for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i),y=height(x,z),d=x-shore(z);pos.setY(i,y);c.copy(d<1?wet:sand);c.lerp(grass,T.MathUtils.smoothstep(d,5,13));const cliff=Math.max(0,Math.sin(x*.43+z*.22)*.27+.13)*T.MathUtils.smoothstep(d,3,7);c.lerp(rock,cliff);c.multiplyScalar(.87+rand()*.22);colors.push(c.r,c.g,c.b)}
  groundGeo.setAttribute('color',new T.Float32BufferAttribute(colors,3));groundGeo.computeVertexNormals();
  const ground=new T.Mesh(groundGeo,new T.MeshStandardMaterial({vertexColors:true,roughness:1}));ground.receiveShadow=true;scene.add(ground);
+ // Photogrammetry-derived sand diffuse and relief, blended with the coastal terrain colors.
+ const sandBase='https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_beach_01/';
+ const texLoader=new T.TextureLoader();texLoader.setCrossOrigin('anonymous');
+ const prepareTex=(tex,colour)=>{tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(22,28);tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());if(colour)tex.colorSpace=T.SRGBColorSpace;return tex};
+ texLoader.load(sandBase+'aerial_beach_01_diff_1k.jpg',tex=>{ground.material.map=prepareTex(tex,true);ground.material.color.setRGB(1.6,1.6,1.6);ground.material.needsUpdate=true;document.documentElement.dataset.beachTexture='polyhaven';},undefined,()=>{document.documentElement.dataset.beachTexture='procedural'});
+ texLoader.load(sandBase+'aerial_beach_01_nor_gl_1k.jpg',tex=>{ground.material.normalMap=prepareTex(tex,false);ground.material.normalScale.set(.6,.6);ground.material.needsUpdate=true;},undefined,()=>{});
+
  // Ocean surface: geometric swell, analytic ripple normals, Fresnel reflection and moving shore foam.
  const seaGeo=new T.PlaneGeometry(440,440,mobile?100:150,mobile?100:150);seaGeo.rotateX(-Math.PI/2);
- const seaMat=new T.ShaderMaterial({uniforms:{time:{value:0},sun:{value:sunDir}},vertexShader:'uniform float time;varying vec3 vWorld;varying vec3 vNormal;float wave(vec2 p){return sin(p.x*.36+p.y*.23+time*.9)*.21+sin(p.x*.14-p.y*.41+time*1.23)*.13+sin(p.x*.91+p.y*.58+time*1.6)*.045;}void main(){vec3 p=position;float y=wave(p.xz);p.y+=y;float dx=(wave(p.xz+vec2(.15,0.))-y)/.15;float dz=(wave(p.xz+vec2(0.,.15))-y)/.15;vNormal=normalize(vec3(-dx,1.,-dz));vWorld=(modelMatrix*vec4(p,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);}',fragmentShader:'uniform float time;uniform vec3 sun;varying vec3 vWorld;varying vec3 vNormal;'+noiseGLSL+'void main(){vec2 p=vWorld.xz;float shore=1.5+4.*sin(p.y*.065)+2.*sin(p.y*.16);float dist=shore-p.x;vec3 n=normalize(vNormal+vec3((noise2(p*3.+time*.35)-.5)*.22,0.,(noise2(p*2.4-time*.25)-.5)*.22));vec3 v=normalize(cameraPosition-vWorld);float fres=pow(1.-max(dot(n,v),0.),4.);vec3 deep=vec3(.018,.155,.22), shallow=vec3(.075,.46,.43);vec3 col=mix(shallow,deep,smoothstep(2.,36.,dist));col=mix(col,vec3(.48,.68,.72),fres*.8);float spec=pow(max(dot(reflect(-sun,n),v),0.),115.);col+=vec3(1.,.83,.5)*spec*1.6;float breaker=1.-smoothstep(.17,.65,abs(sin(dist*1.08-time*1.2+fbm(p*.45)*2.)));float foam=breaker*(1.-smoothstep(.2,8.,dist))*smoothstep(.34,.68,fbm(p*1.7+time*.2));col=mix(col,vec3(.82,.95,.89),clamp(foam*1.45,0.,.97));float fog=1.-exp(-length(cameraPosition-vWorld)*.004);col=mix(col,vec3(.60,.73,.75),fog*.75);gl_FragColor=vec4(col,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'});
+ const seaMat=new T.ShaderMaterial({uniforms:{time:{value:0},sun:{value:sunDir}},vertexShader:'uniform float time;varying vec3 vWorld;varying vec3 vNormal;float wave(vec2 p){return sin(p.x*.36+p.y*.23+time*.9)*.21+sin(p.x*.14-p.y*.41+time*1.23)*.13+sin(p.x*.91+p.y*.58+time*1.6)*.045;}void main(){vec3 p=position;float y=wave(p.xz);p.y+=y;float dx=(wave(p.xz+vec2(.15,0.))-y)/.15;float dz=(wave(p.xz+vec2(0.,.15))-y)/.15;vNormal=normalize(vec3(-dx,1.,-dz));vWorld=(modelMatrix*vec4(p,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);}',fragmentShader:'uniform float time;uniform vec3 sun;varying vec3 vWorld;varying vec3 vNormal;'+noiseGLSL+'void main(){vec2 p=vWorld.xz;float shore=1.5+4.*sin(p.y*.065)+2.*sin(p.y*.16);float dist=shore-p.x;vec3 n=normalize(vNormal+vec3((noise2(p*3.+time*.35)-.5)*.22,0.,(noise2(p*2.4-time*.25)-.5)*.22));vec3 v=normalize(cameraPosition-vWorld);float fres=pow(1.-max(dot(n,v),0.),4.);vec3 deep=vec3(.018,.155,.22), shallow=vec3(.075,.46,.43);vec3 col=mix(shallow,deep,smoothstep(2.,36.,dist));col=mix(col,vec3(.48,.68,.72),fres*.8);float spec=pow(max(dot(reflect(-sun,n),v),0.),85.);float shimmer=pow(max(dot(reflect(-sun,n),v),0.),18.);col+=vec3(1.,.83,.5)*(spec*2.4+shimmer*.2);float breaker=1.-smoothstep(.17,.65,abs(sin(dist*1.08-time*1.2+fbm(p*.45)*2.)));float foam=breaker*(1.-smoothstep(.2,8.,dist))*smoothstep(.28,.59,fbm(p*2.5+time*.25));foam=max(foam,(1.-smoothstep(.08,.75,abs(dist-.5*sin(time*.8+p.y*.32))))*.9);col=mix(col,vec3(.82,.95,.89),clamp(foam*1.45,0.,.97));float fog=1.-exp(-length(cameraPosition-vWorld)*.004);col=mix(col,vec3(.60,.73,.75),fog*.75);gl_FragColor=vec4(col,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'});
  const water=new T.Mesh(seaGeo,seaMat);water.position.y=.04;scene.add(water);
  function mat(color,roughness=.9,metalness=0){return new T.MeshStandardMaterial({color,roughness,metalness})}
  const white=mat(0xe9e1c8),red=mat(0xa84335),metal=mat(0x24414a,.45,.55),glass=new T.MeshStandardMaterial({color:0xfce2a2,emissive:0xffb85c,emissiveIntensity:1.4,roughness:.2});
@@ -82,39 +89,28 @@ async function start(){
  const checkpoints=['lighthouse','intro','projects','video-demos','focusflow-case','about','experience','contact'].map(id=>document.getElementById(id)).filter(Boolean);
  function scrollProgress(){const h=innerHeight||800,anchor=h*.38,ys=checkpoints.map(n=>n.getBoundingClientRect().top);if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)return 1;let a=0;while(a<ys.length-1&&ys[a+1]<=anchor)a++;if(a===ys.length-1)return 1;let frac=T.MathUtils.clamp((anchor-ys[a])/Math.max(1,ys[a+1]-ys[a]),0,1);if(a===0)frac=T.MathUtils.clamp(scrollY/Math.max(1,ys[1]+scrollY-anchor),0,1);return (a+frac)/Math.max(1,ys.length-1)}
  let walkP=scrollProgress(),lastP=walkP,stride=0,walkBlend=0;
- // Casual Walker (tevy, CC0 1.0): textured human, 56-bone rig, baked idle/walk clips.
- // +Z is the model's forward direction; the original path rig faces -Z.
- let humanMixer=null,idleAction=null,walkAction=null,previousTime=0,walking=false;
- const assetURL='https://tevy.dev/models/casual-walker/v1/lod0.glb';
- const loadHuman=async()=>{
-  const base='https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/';
-  const [{GLTFLoader},{KTX2Loader},{MeshoptDecoder}]=await Promise.all([
-   import(base+'loaders/GLTFLoader.js'),import(base+'loaders/KTX2Loader.js'),import(base+'libs/meshopt_decoder.module.js')
-  ]);
-  const ktx=new KTX2Loader().setTranscoderPath(base+'libs/basis/').detectSupport(renderer);
-  try{
-   const loader=new GLTFLoader().setKTX2Loader(ktx).setMeshoptDecoder(MeshoptDecoder);
-   const gltf=await loader.loadAsync(assetURL);
-   const model=gltf.scene;
-   model.updateMatrixWorld(true);
-   const box=new T.Box3().setFromObject(model),size=box.getSize(new T.Vector3());
-   if(!Number.isFinite(size.y)||size.y<.1)throw Error('Unexpected human model bounds');
-   const scale=1.79/size.y,center=box.getCenter(new T.Vector3());
-   const mount=new T.Group();mount.rotation.y=Math.PI;
-   model.scale.multiplyScalar(scale);model.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);
-   model.traverse(o=>{if(o.isMesh){o.castShadow=!mobile;o.receiveShadow=true;o.frustumCulled=false;}});
-   mount.add(model);
-   const walk=gltf.animations.find(c=>/walk/i.test(c.name)),idle=gltf.animations.find(c=>/idle/i.test(c.name));
-   if(!walk||!idle)throw Error('Human asset is missing walk or idle clips');
-   // Keep locomotion on the existing scroll-controlled route, not root motion.
-   humanMixer=new T.AnimationMixer(model);idleAction=humanMixer.clipAction(idle);walkAction=humanMixer.clipAction(walk);
-   idleAction.play();walkAction.play();walkAction.setEffectiveWeight(0);idleAction.setEffectiveWeight(1);
-   walker.add(mount);rig.visible=false;
-   document.documentElement.dataset.walkerModel='rigged-human';dirty=true;
-  }finally{ktx.dispose()}
- };
- document.documentElement.dataset.walkerModel='loading';
- loadHuman().catch(err=>{console.warn('Detailed human unavailable; using procedural character.',err);document.documentElement.dataset.walkerModel='fallback';});
+
+ // VRoid HairSample_Male (pixiv, CC0), with custom in-place skeletal walk.
+ let anime=null,animeBones={},previousTime=0;
+ const assetURL='https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/beta/HairSample_Male.vrm';
+ async function loadAnime(){
+   const base='https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/';
+   const [{GLTFLoader},{VRMLoaderPlugin,VRMUtils}]=await Promise.all([import(base+'loaders/GLTFLoader.js'),import('https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@2.1.2/lib/three-vrm.module.js')]);
+   const loader=new GLTFLoader();loader.register(parser=>new VRMLoaderPlugin(parser));
+   const gltf=await loader.loadAsync(assetURL),vrm=gltf.userData.vrm;if(!vrm?.humanoid)throw Error('No VRM humanoid');
+   VRMUtils.rotateVRM0(vrm);
+   const model=vrm.scene;model.updateMatrixWorld(true);
+   const box=new T.Box3().setFromObject(model),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());
+   if(!Number.isFinite(size.y)||size.y<.1)throw Error('Invalid avatar bounds');
+   const scale=1.79/size.y, mount=new T.Group();mount.rotation.y=Math.PI;
+   model.scale.multiplyScalar(scale);
+   const offset=new T.Group();offset.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);offset.add(model);mount.add(offset);
+   model.traverse(o=>{if(o.isMesh){o.castShadow=!mobile;o.receiveShadow=false;o.frustumCulled=false;}});
+   for(const name of ['hips','spine','chest','neck','head','leftUpperArm','rightUpperArm','leftLowerArm','rightLowerArm','leftUpperLeg','rightUpperLeg','leftLowerLeg','rightLowerLeg','leftFoot','rightFoot']){const b=vrm.humanoid.getNormalizedBoneNode(name);if(b)animeBones[name]=b;}
+   if(!animeBones.leftUpperLeg||!animeBones.rightUpperLeg||!animeBones.leftUpperArm||!animeBones.rightUpperArm)throw Error('Missing leg/arm bones');
+   walker.add(mount);anime={vrm,mount};rig.visible=false;document.documentElement.dataset.walkerModel='vrm-anime';dirty=true;
+ }
+ document.documentElement.dataset.walkerModel='loading';loadAnime().catch(err=>{console.warn('Anime asset unavailable; retaining animated fallback.',err);document.documentElement.dataset.walkerModel='fallback';});
  let pointerX=0,pointerY=0,visible=true,frame=0,dirty=true,last=0;const clock=new T.Clock();
  section.addEventListener('pointermove',e=>{const r=section.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5;dirty=true},{passive:true});
  section.addEventListener('pointerleave',()=>{pointerX=pointerY=0;dirty=true});
@@ -126,17 +122,29 @@ async function start(){
  const delta=(walkP-lastP)*walkCurve.getLength();lastP=walkP;stride+=delta*10.8;walkBlend=reduce.matches?0:T.MathUtils.lerp(walkBlend,Math.min(1,Math.abs(delta)*25),.24);
  walker.position.copy(v);walker.rotation.y=Math.atan2(-d.x,-d.z);rig.position.y=Math.abs(Math.sin(stride))*walkBlend*.038;rig.rotation.z=Math.cos(stride)*walkBlend*.032;
  for(const {sign,hip,knee,shoulder,elbow} of limbs){const phase=stride+(sign===1?Math.PI:0);hip.rotation.x=Math.sin(phase)*.48*walkBlend;knee.rotation.x=Math.max(0,-Math.sin(phase))*.62*walkBlend;shoulder.rotation.x=-Math.sin(phase)*.38*walkBlend;elbow.rotation.x=-.14-.18*walkBlend}
- if(humanMixer){
- const dt=reduce.matches?0:Math.min(.10,Math.max(0,t-previousTime));
- const speed=dt>0?Math.abs(delta)/dt:0;
- const moving=!reduce.matches&&Math.abs(delta)>.001;
- if(moving!==walking){walking=moving;if(moving){walkAction.reset().play();walkAction.setEffectiveWeight(1);idleAction.crossFadeTo(walkAction,.23,false);}else{idleAction.reset().play();idleAction.setEffectiveWeight(1);walkAction.crossFadeTo(idleAction,.25,false);}}
- walkAction.setEffectiveTimeScale(T.MathUtils.clamp(speed/1.3,.55,2.1));
- humanMixer.update(dt);
+
+ if(anime){
+   const dt=reduce.matches?0:Math.min(.08,Math.max(0,t-previousTime)),p=stride,w=walkBlend;
+   const pose=(n,x=0,y=0,z=0)=>{if(animeBones[n])animeBones[n].rotation.set(x,y,z)};
+   // Relax the default T pose, then alternate opposing arm and leg swings.
+   pose('leftUpperArm',-.40*Math.sin(p)*w,0,-1.37);
+   pose('rightUpperArm',.40*Math.sin(p)*w,0,1.37);
+   pose('leftLowerArm',-.18-.14*w,0,-.08);
+   pose('rightLowerArm',-.18-.14*w,0,.08);
+   pose('leftUpperLeg',.48*Math.sin(p)*w,0,.025);
+   pose('rightUpperLeg',-.48*Math.sin(p)*w,0,-.025);
+   pose('leftLowerLeg',Math.max(0,-Math.sin(p))*.65*w);
+   pose('rightLowerLeg',Math.max(0,Math.sin(p))*.65*w);
+   pose('leftFoot',-.14*Math.sin(p)*w);pose('rightFoot',.14*Math.sin(p)*w);
+   pose('hips',0,.035*Math.cos(p)*w,.025*Math.sin(p)*w);
+   pose('spine',.04,-.045*Math.cos(p)*w,-.018*Math.sin(p)*w);
+   pose('head',-.025,.02*Math.sin(t*.9),0);
+   anime.mount.position.y=Math.abs(Math.sin(p))*w*.034;
+   anime.vrm.update(dt);
  }
  previousTime=t;
  shadow.position.set(v.x,v.y+.045,v.z);
- const narrow=camera.aspect<.9,behind=narrow?4.4:5.2,side=narrow?-.7:-2.4;
+ const narrow=camera.aspect<.9,behind=narrow?4.2:4.9,side=narrow?-.65:-2.1;
  camera.position.copy(v).addScaledVector(d,-behind).addScaledVector(right,side+(reduce.matches?0:pointerX*.30));camera.position.y=v.y+(narrow?2.25:2.55)+Math.abs(Math.sin(stride))*walkBlend*.025;
  const look=v.clone().addScaledVector(d,narrow?4.8:6.7).addScaledVector(right,narrow?0:-3.4);look.y=v.y+(narrow?1.85:1.95);camera.lookAt(look);
  sky.position.copy(camera.position);sky.material.uniforms.time.value=t;seaMat.uniforms.time.value=t;beamRig.rotation.y=t*.24+1.2;renderer.render(scene,camera);
