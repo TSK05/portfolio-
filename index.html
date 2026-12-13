@@ -1,56 +1,64 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tharun Sri Krishna — UI/UX Designer &amp; Full-Stack Developer</title>
-<meta name="description" content="Explore Tharun Sri Krishna’s design and development projects, from a one-screen planner to a job search dashboard.">
-<link rel="preload" href="/lake.webp" as="image">
-<link rel="stylesheet" href="/portfolio-design.css"><script src="/portfolio-motion.js" defer></script>
-<link rel="stylesheet" href="/lake.css"><link rel="stylesheet" href="/passage.css"></head>
-<body class="page-home"><script src="/passage.js"></script>
-<a class="skip" href="#main-content">Skip to content</a>
-<header class="mast"><nav aria-label="Primary">
-<a class="signature" aria-current="page" href="/">Tharun<span>.</span></a>
-<div><a aria-current="page" href="/">Home</a><a href="/work.html">Work</a><a href="/about.html">About</a></div>
-<a class="talk" href="/contact.html">Let’s talk <span><svg class="diagonal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
-</nav></header>
-<main id="main-content">
-<section class="cover" aria-label="Introduction">
-<div class="view"><img src="/lake.webp" alt="" fetchpriority="high"></div>
-<canvas id="flight" aria-hidden="true"></canvas><script src="/crane.js" defer></script><div class="intro">
-<div class="status"><i></i> Available for work</div>
-<h1>Tharun<br>Sri Krishna<span>.</span></h1>
-<p>UI/UX Designer <em>&amp;</em> Full-Stack Developer</p>
-<div class="ctas"><a class="solid" href="#selected">View work <span>↓</span></a><a href="/about.html">About me <span><svg class="diagonal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></div>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tharun Sri Krishna · Enter portfolio</title>
+<meta name="description" content="Explore the portfolio of Tharun Sri Krishna, UI/UX designer and full-stack developer.">
+<meta name="theme-color" content="#0b292b">
+<link rel="preload" as="image" href="/lake.webp">
+<link rel="prefetch" href="/home.html">
+<script>function routeAnchor(){if(location.hash)location.replace('/home.html'+location.hash)} routeAnchor();addEventListener('hashchange',routeAnchor)</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b292b;color:#fff2d9;font:16px Arial,sans-serif}
+main{min-height:100vh;min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;padding:58px 16px;perspective:145vw;background:#ffe6c2 url('/lake.webp') center/cover}
+.door{position:absolute;top:0;bottom:0;width:50.1%;z-index:-1;background:radial-gradient(ellipse at 100% 42%,#215052,#0e3335 58%,#081f23);left:0;transform-origin:left;transition:transform 1s cubic-bezier(.65,0,.2,1) .12s}
+.right{left:auto;right:0;transform-origin:right;background:radial-gradient(ellipse at 0 42%,#215052,#0e3335 58%,#081f23);border-left:1px solid #eace9022}
+.door:after{content:'';position:absolute;inset:22px 0 22px 22px;border:1px solid #eace9045;border-right:0}
+.right:after{inset:22px 22px 22px 0;border:1px solid #eace9045;border-left:0}
+.intro{text-align:center;transition:opacity .33s,transform .55s}
+.window{margin:0 auto clamp(30px,5vh,60px);width:min(57vw,38vh,420px);aspect-ratio:1;position:relative;border:1px solid #edcf92;border-radius:50%;padding:7px;background:#143638}
+.window:before,.window:after{content:'';position:absolute;top:50%;width:min(20vw,25vh);height:1px;right:100%;background:linear-gradient(90deg,transparent,#dbc38d)}
+.window:after{left:100%;transform:scaleX(-1)}
+.window div{border-radius:50%;height:100%;overflow:hidden}
+img{width:100%;height:100%;display:block;object-fit:cover;object-position:96% center}
+h1{font:400 clamp(36px,7.8vw,132px)/1 'Times New Roman',serif;letter-spacing:-.06em;margin:0}
+p{font-size:clamp(12px,1.24vw,21px);margin:16px 0 clamp(30px,5.4vh,58px);color:#eddfc7;letter-spacing:.035em}
+a{display:inline-flex;align-items:center;justify-content:center;gap:25px;color:#102e2d;background:#ffefd1;border-radius:50px;padding:17px 27px;text-decoration:none;font-size:16px;transition:background .25s,transform .25s}
+a:hover{background:#fff9eb;transform:translateY(-3px)}
+a:focus-visible{outline:3px solid #f9a461;outline-offset:6px}
+svg{transition:transform .3s}a:hover svg{transform:translateX(6px)}
+.open .intro{opacity:0;transform:translateZ(130px);pointer-events:none}
+.open .door{transform:rotateY(-101deg)}
+.open .right{transform:rotateY(101deg)}
+@media(prefers-reduced-motion:no-preference){img{animation:focus 3.6s ease-out both}@keyframes focus{from{transform:scale(1.18)}}}
+@media(max-width:550px){h1{font-size:10vw}.window{width:min(66vw,38vh)}.door:after{top:13px;bottom:13px;left:13px}.right:after{left:0;right:13px}p{letter-spacing:0}}
+@media(max-height:500px){main{padding:30px 16px}.window{width:27vh;margin-bottom:14px}h1{font-size:10vh}p{margin:9px 0 16px}a{padding:12px 22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="door"></div><div class="door right"></div>
+<div class="intro">
+<div class="window"><div><img src="/lake.webp" alt=""></div></div>
+<h1>Tharun Sri Krishna</h1>
+<p>UI/UX Designer &amp; Full-Stack Developer</p>
+<a href="/home.html">Enter portfolio <svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 9h24M16 1l8 8-8 8"/></svg></a>
 </div>
-<div class="base"><a href="https://www.linkedin.com/in/tsk2k4/">LinkedIn <svg class="diagonal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-<a href="https://github.com/TSK05">GitHub <svg class="diagonal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-<button type="button" id="pause-flight" aria-label="Pause animation" hidden>Ⅱ</button><button type="button" aria-pressed="false" id="sound"><b aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></b>Sound off</button></div>
-</section>
-<section id="selected">
-<div class="status">Portfolio / 01–04</div><h2>Selected work<span>.</span></h2>
-<a href="/work.html#project-focusflow"><div class="scene" aria-hidden="true"><div><b>Today</b><i>✓　Wireframes</i><i>○　Review prototype</i><i>○　Design handoff</i></div></div><small>01</small><strong>FocusFlow</strong><span>UX case study &amp; prototype</span><svg class="diagonal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-<a href="/work.html#hireagent"><div class="scene" aria-hidden="true"><div><b>Job review</b><i>UI/UX Designer　 ↗</i><i>Java Developer　 ↗</i><i>Product Designer　 ↗</i></div></div><small>02</small><strong>HireAgent AI</strong><span>Full-stack development</span><svg class="diagonal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-<a href="/motion/"><div class="scene" aria-hidden="true"><div><b>R</b><i>REDLINE　/　01</i></div></div><small>03</small><strong>Redline</strong><span>Automotive motion design</span><svg class="diagonal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-<a href="/work.html#video-demos"><div class="scene" aria-hidden="true"><div><b>✳</b><i>OBJECT DETECTION</i></div></div><small>04</small><strong>AI experiments</strong><span>Chatbot &amp; computer vision</span><svg class="diagonal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-</section>
 </main>
-<footer class="end"><a href="/contact.html">Let’s talk <svg class="diagonal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#main-content">Back to top ↑</a></footer>
 <script>
-const button=document.querySelector('#sound');
-let audio;
-button.onclick=async()=>{
- if(!audio){
-  audio=new (window.AudioContext||window.webkitAudioContext)();
-  const buffer=audio.createBuffer(1,audio.sampleRate*6,audio.sampleRate);
-  const data=buffer.getChannelData(0);
-  for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
-  const waves=audio.createBufferSource(),filter=audio.createBiquadFilter(),volume=audio.createGain(),tide=audio.createOscillator(),depth=audio.createGain();
-  filter.frequency.value=720;volume.gain.value=.105;tide.frequency.value=.115;depth.gain.value=.07;
-  tide.connect(depth).connect(volume.gain);waves.buffer=buffer;waves.loop=true;
-  waves.connect(filter).connect(volume).connect(audio.destination);waves.start();tide.start();
- }
- const on=button.getAttribute('aria-pressed')==='false';
- if(on)await audio.resume();else await audio.suspend();
- button.setAttribute('aria-pressed',String(on));button.lastChild.nodeValue=on?'Sound on':'Sound off';
-};
-</script><script src="/gallery.js"></script></body></html>
+const stage=document.querySelector('main'),enter=document.querySelector('a');
+let timer;
+enter.addEventListener('click',e=>{
+ if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ e.preventDefault();
+ if(stage.classList.contains('open'))return;
+ stage.classList.add('open');
+ timer=setTimeout(()=>location.assign(enter.href),1040);
+});
+addEventListener('pagehide',()=>clearTimeout(timer));
+addEventListener('pageshow',()=>stage.classList.remove('open'));
+</script>
+</body></html>

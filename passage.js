@@ -1,6 +1,6 @@
 (()=>{
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const pages={'/':'Home','/index.html':'Home','/work.html':'Work','/about.html':'About','/contact.html':'Contact','/motion/':'Redline','/projects/focusflow/index.html':'FocusFlow'};
+ const pages={'/home.html':'Home','/':'Home','/index.html':'Home','/work.html':'Work','/about.html':'About','/contact.html':'Contact','/motion/':'Redline','/projects/focusflow/index.html':'FocusFlow'};
  const key='ink-passage';
  let busy=false,curtain;
  const clear=()=>{curtain?.remove();busy=false};
