@@ -137,3 +137,12 @@ body .contact-card{background:linear-gradient(90deg,#102f30 14%,#102f30df 53%,#1
  }
 }
 @media(max-width:355px){.base{gap:7px;font-size:11px}#sound{padding:10px;font-size:11px;white-space:nowrap}.base a{white-space:nowrap}.mast nav div{gap:11px}.mast nav{font-size:12px}}
+#education{display:grid;grid-template-columns:1fr 1.6fr auto;gap:4vw;align-items:center;padding:clamp(25px,4vw,60px);background:#123738;color:#fff6de;border-radius:12px;margin-bottom:5vw;scroll-margin-top:40px}
+#education h2{font:normal clamp(38px,4vw,62px)/1 Georgia,serif;letter-spacing:-.06em}
+#education h2 span{color:#ff815a}
+#education h3{font:normal clamp(23px,2vw,34px)/1.15 Georgia,serif;letter-spacing:-.025em}
+#education p{margin-top:14px;line-height:1.4;color:#e6e4cf}
+.grade{font-size:12px;letter-spacing:.12em;text-align:center}
+.grade strong{display:block;font:normal 44px Georgia;letter-spacing:-.05em}
+@media(max-width:800px){#education{grid-template-columns:1fr;gap:24px}.grade{text-align:left}.grade strong{display:inline;margin-right:6px;font-size:32px}}
+@media(max-width:540px){.mast nav div a:first-child{display:none}.mast nav div{gap:3vw}.mast nav .talk{font-size:0;gap:0;padding:10px}.mast nav .talk span{font-size:18px}.mast nav .signature{font-size:23px}}

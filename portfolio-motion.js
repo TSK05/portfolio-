@@ -1,5 +1,5 @@
 (() => {
-  const legacy = {"projects":"work.html","project-focusflow":"work.html","case-study":"work.html","project-vision":"work.html","project-task":"work.html","video-demos":"work.html","project-train-chatbot":"work.html","project-cotton-detection":"work.html","focusflow-case":"work.html","about":"about.html","skills":"about.html","experience":"about.html","contact":"contact.html"};
+  const legacy = {"education":"about.html","projects":"work.html","project-focusflow":"work.html","case-study":"work.html","project-vision":"work.html","project-task":"work.html","video-demos":"work.html","project-train-chatbot":"work.html","project-cotton-detection":"work.html","focusflow-case":"work.html","about":"about.html","skills":"about.html","experience":"about.html","contact":"contact.html"};
   const forward = () => {
     const key = location.hash.slice(1);
     if (document.body.classList.contains('page-home') && Object.hasOwn(legacy, key))

@@ -5,48 +5,52 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tharun Sri Krishna · Enter portfolio</title>
 <meta name="description" content="Explore the portfolio of Tharun Sri Krishna, UI/UX designer and full-stack developer.">
-<meta name="theme-color" content="#0b292b">
+<meta name="theme-color" content="#f8f1e2">
 <link rel="preload" as="image" href="/lake.webp">
 <link rel="prefetch" href="/home.html">
 <script>function routeAnchor(){if(location.hash)location.replace('/home.html'+location.hash)} routeAnchor();addEventListener('hashchange',routeAnchor)</script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b292b;color:#fff2d9;font:16px Arial,sans-serif}
-main{min-height:100vh;min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;padding:58px 16px;perspective:145vw;background:#ffe6c2 url('/lake.webp') center/cover}
-.door{position:absolute;top:0;bottom:0;width:50.1%;z-index:-1;background:radial-gradient(ellipse at 100% 42%,#215052,#0e3335 58%,#081f23);left:0;transform-origin:left;transition:transform 1s cubic-bezier(.65,0,.2,1) .12s}
-.right{left:auto;right:0;transform-origin:right;background:radial-gradient(ellipse at 0 42%,#215052,#0e3335 58%,#081f23);border-left:1px solid #eace9022}
-.door:after{content:'';position:absolute;inset:22px 0 22px 22px;border:1px solid #eace9045;border-right:0}
-.right:after{inset:22px 22px 22px 0;border:1px solid #eace9045;border-left:0}
-.intro{text-align:center;transition:opacity .33s,transform .55s}
-.window{margin:0 auto clamp(30px,5vh,60px);width:min(57vw,38vh,420px);aspect-ratio:1;position:relative;border:1px solid #edcf92;border-radius:50%;padding:7px;background:#143638}
-.window:before,.window:after{content:'';position:absolute;top:50%;width:min(20vw,25vh);height:1px;right:100%;background:linear-gradient(90deg,transparent,#dbc38d)}
-.window:after{left:100%;transform:scaleX(-1)}
-.window div{border-radius:50%;height:100%;overflow:hidden}
-img{width:100%;height:100%;display:block;object-fit:cover;object-position:96% center}
-h1{font:400 clamp(36px,7.8vw,132px)/1 'Times New Roman',serif;letter-spacing:-.06em;margin:0}
-p{font-size:clamp(12px,1.24vw,21px);margin:16px 0 clamp(30px,5.4vh,58px);color:#eddfc7;letter-spacing:.035em}
-a{display:inline-flex;align-items:center;justify-content:center;gap:25px;color:#102e2d;background:#ffefd1;border-radius:50px;padding:17px 27px;text-decoration:none;font-size:16px;transition:background .25s,transform .25s}
-a:hover{background:#fff9eb;transform:translateY(-3px)}
-a:focus-visible{outline:3px solid #f9a461;outline-offset:6px}
+body{margin:0;color:#143538;background:#f8f1e2;font:16px Arial,sans-serif}
+main{height:100vh;height:100svh;min-height:420px;isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#fffcef,#f5ead7)}
+header{position:absolute;inset:0 5vw auto;display:flex;justify-content:space-between;align-items:center;padding:4vh 0;font-size:clamp(12px,1.1vw,19px)}
+header strong{font:normal clamp(20px,2vw,38px) Georgia,serif;letter-spacing:-.055em}
+header span{letter-spacing:.12em;font-size:.76em;text-transform:uppercase}
+.title{position:absolute;top:12%;left:0;width:100%;text-align:center}
+h1{font:normal min(19.5vw,19vh)/1 'Times New Roman',serif;letter-spacing:-.075em;margin:0;padding-right:.05em}
+h1 em{font-weight:400}
+h1 span{color:#cf4327}
+p{font-size:clamp(13px,1.25vw,22px);margin:1.5vh 0;letter-spacing:.015em}
+.arch,.ring{position:absolute;inset:46% auto 0 50%;transform:translateX(-50%);width:min(68vw,94vh);border-radius:50% 50% 0 0 / 47vh 47vh 0 0;z-index:-1;overflow:hidden}
+.ring{border:1px solid #9a7c4866;border-bottom:0;top:44.6%;width:min(calc(68vw + 2.8vh),96.8vh);border-radius:50% 50% 0 0 / 48.4vh 48.4vh 0 0}
+.ring.outer{top:43.2%;width:min(calc(68vw + 5.6vh),99.6vh);border-radius:50% 50% 0 0 / 49.8vh 49.8vh 0 0;opacity:.58}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:96% 50%;transform:scale(1.32);transform-origin:91% 44%}
+.arch:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 62%,#0624266e)}
+a{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:25px;font-weight:500;padding:19px 28px;background:#103438;color:#fff5de;border-radius:44px;border:1px solid #ffedcdab;white-space:nowrap;text-decoration:none;box-shadow:0 6px 26px #132b3333}
+a:hover{background:#205256}a:focus-visible{outline:3px solid white;outline-offset:5px}
 svg{transition:transform .3s}a:hover svg{transform:translateX(6px)}
-.open .intro{opacity:0;transform:translateZ(130px);pointer-events:none}
-.open .door{transform:rotateY(-101deg)}
-.open .right{transform:rotateY(101deg)}
-@media(prefers-reduced-motion:no-preference){img{animation:focus 3.6s ease-out both}@keyframes focus{from{transform:scale(1.18)}}}
-@media(max-width:550px){h1{font-size:10vw}.window{width:min(66vw,38vh)}.door:after{top:13px;bottom:13px;left:13px}.right:after{left:0;right:13px}p{letter-spacing:0}}
-@media(max-height:500px){main{padding:30px 16px}.window{width:27vh;margin-bottom:14px}h1{font-size:10vh}p{margin:9px 0 16px}a{padding:12px 22px}}
+header,.title,.ring,a,.arch:after{transition:opacity .25s}
+.arch{transition:inset .98s cubic-bezier(.7,0,.2,1),width .98s cubic-bezier(.7,0,.2,1),border-radius 1s}
+.arch img{transition:transform 1s,object-position 1s}
+.open :is(header,.title,.ring,a),.open .arch:after{opacity:0;pointer-events:none}
+.open .arch{inset:0 auto 0 50%;width:100%;border-radius:0}
+.open img{transform:scale(1);object-position:58% center}
+@media(max-aspect-ratio:4/5){
+.title{top:17%}h1{font-size:23vw}.arch{width:86vw;top:41%;border-radius:43vw 43vw 0 0}
+.ring{width:90vw;top:calc(41% - 2vw);border-radius:45vw 45vw 0 0}
+.ring.outer{width:94vw;top:calc(41% - 4vw);border-radius:47vw 47vw 0 0}
+.arch img{transform:none;object-position:88% center}
+.open .arch img{object-position:82% center}
+}
+@media(max-height:500px){header{padding:12px 0}.title{top:13%}p{margin:4px}a{padding:13px 20px;bottom:6%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-</head>
-<body>
-<main>
-<div class="door"></div><div class="door right"></div>
-<div class="intro">
-<div class="window"><div><img src="/lake.webp" alt=""></div></div>
-<h1>Tharun Sri Krishna</h1>
-<p>UI/UX Designer &amp; Full-Stack Developer</p>
-<a href="/home.html">Enter portfolio <svg aria-hidden="true" width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 9h24M16 1l8 8-8 8"/></svg></a>
-</div>
+</style></head>
+<body><main>
+<header><strong>Tharun Sri Krishna</strong><span>India &nbsp; / &nbsp; 2026</span></header>
+<div class="title"><h1>Port<em>folio</em><span>.</span></h1><p>UI/UX Designer &amp; Full-Stack Developer</p></div>
+<div class="ring outer"></div><div class="ring"></div>
+<div class="arch"><img src="/lake.webp" alt=""></div>
+<a href="/home.html">Enter portfolio <svg aria-hidden="true" width="25" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 9h24M16 1l8 8-8 8"/></svg></a>
 </main>
 <script>
 const stage=document.querySelector('main'),enter=document.querySelector('a');
