@@ -1,5 +1,7 @@
 (()=>{
- const canvas=document.querySelector('#flight'),ctx=canvas.getContext('2d');
+ const canvas=document.querySelector('#flight');
+ if(!canvas)return;
+ const ctx=canvas.getContext('2d');
  if(!ctx)return;
  const hero=canvas.parentNode,toggle=document.querySelector('#pause-flight');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -7,7 +9,7 @@
  const {sin,cos}=Math;
  function resize(){
   w=hero.clientWidth;h=hero.clientHeight;
-  const d=Math.min(devicePixelRatio,1.65);
+  const d=Math.min(devicePixelRatio,w<=760?1.25:1.65);
   canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);
   draw();
  }
@@ -58,7 +60,7 @@
   crane(x,y,s*(1+start*1.9+.09*cos(t)),.56+.22*sin(t*.83)+dx*.46,-.12+.12*cos(t),.22+.15*cos(t*.88)+dy*.2,.52+.39*sin(t*2.65));
  }
  function tick(now){
-  if(now-last>=1000/50){
+  if(now-last>=1000/(w<=760?30:50)-1){
    time+=Math.min(.05,(now-last)/1000);last=now;
    dx+=(mx-dx)*.08;dy+=(my-dy)*.08;draw();
   }
@@ -69,11 +71,11 @@
   if(visible&&!document.hidden&&!paused&&!reduce.matches)frame=requestAnimationFrame(tick);
   else draw();
  }
- hero.addEventListener('pointermove',e=>{mx=e.clientX/w-.5;my=e.clientY/h-.5});
+ hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/w-.5;my=e.clientY/h-.5}},{passive:true});
  hero.addEventListener('pointerleave',()=>{mx=my=0});
  toggle.onclick=()=>{paused=!paused;toggle.setAttribute('aria-label',paused?'Play animation':'Pause animation');toggle.innerHTML=paused?'&#9654;':'Ⅱ';sync()};
- new ResizeObserver(resize).observe(hero);
- new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(hero);
+ if('ResizeObserver' in window)new ResizeObserver(resize).observe(hero);else addEventListener('resize',resize,{passive:true});
+ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(hero);
  document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync);
  resize();sync();
 })();
