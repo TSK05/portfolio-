@@ -146,3 +146,30 @@ body .contact-card{background:linear-gradient(90deg,#102f30 14%,#102f30df 53%,#1
 .grade strong{display:block;font:normal 44px Georgia;letter-spacing:-.05em}
 @media(max-width:800px){#education{grid-template-columns:1fr;gap:24px}.grade{text-align:left}.grade strong{display:inline;margin-right:6px;font-size:32px}}
 @media(max-width:540px){.mast nav div a:first-child{display:none}.mast nav div{gap:3vw}.mast nav .talk{font-size:0;gap:0;padding:10px}.mast nav .talk span{font-size:18px}.mast nav .signature{font-size:23px}}
+
+/* Responsive and keyboard-accessibility refinements */
+:where(main,section,article,nav) :where(a,button,summary):focus-visible{outline:3px solid #a65b35;outline-offset:5px}
+:where(section,article)[id]{scroll-margin-top:24px}
+.page-work #hireagent{flex-wrap:wrap}
+.page-work #hireagent .casenotes{flex:1 0 100%;min-width:0}
+.page-work #hireagent .casenotes p{max-width:none}
+.page-work #hireagent a{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .page-home .intro h1{font-size:clamp(40px,16vw,104px);white-space:normal}
+ .page-home .intro{max-width:100%;min-width:0}
+ .page-home .ctas{flex-wrap:wrap;row-gap:12px}
+ .page-home #selected a{min-width:0}
+ .page-home #selected strong{overflow-wrap:anywhere}
+ .page-home .capabilities .skilltile{min-width:0;overflow-wrap:anywhere}
+ .page-work .sectionhead{flex-wrap:wrap;align-items:flex-start;gap:8px}
+ .page-work #hireagent{padding:24px}
+ .page-work .actions{flex-wrap:wrap;gap:12px}
+ .page-work .casegrid>div{min-width:0}
+ .mast nav a,.base a{min-height:44px;display:inline-flex;align-items:center}
+ .page-home .base{flex-wrap:wrap;row-gap:4px}
+ .page-home .end{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ .scene div,.skilltile{transition:none!important}
+}
