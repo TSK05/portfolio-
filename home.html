@@ -6,7 +6,7 @@
 <link rel="preload" href="/lake.webp" as="image">
 <link rel="stylesheet" href="/portfolio-design.css"><script src="/portfolio-motion.js" defer></script>
 <link rel="stylesheet" href="/lake.css"><link rel="stylesheet" href="/passage.css"><style>.capabilities{width:min(1120px,90%);margin:80px auto;color:#263b32}.capabilities h2{font-size:clamp(36px,6vw,72px);line-height:1.05;letter-spacing:-.055em;margin:14px 0 24px}.skillgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.skilltile{background:#f8f5ec;color:#263b32;border:1px solid #8d9b8266;border-radius:16px;padding:24px;transition:transform .25s,box-shadow .25s}.skilltile:hover,.skilltile:focus-within{transform:translateY(-4px);box-shadow:0 12px 30px #182b2520}.skilltile:first-child{grid-column:span 2;background:#dbe6d4}.skilltile h3{font-size:24px;margin:8px 0}.skilltile p{line-height:1.6;margin:0 0 14px}.skilltile a{color:inherit;text-decoration:underline;text-underline-offset:4px}.skilltile small{font:12px monospace;letter-spacing:.08em}.capabilities .skilllead{max-width:65ch;line-height:1.6;margin-bottom:24px}.skilltags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.skilltags span{font-size:12px;padding:5px 10px;border:1px solid #60745d66;border-radius:99px}@media(max-width:700px){.skillgrid{grid-template-columns:1fr}.skilltile:first-child{grid-column:auto}.capabilities{margin:45px auto}}@media(prefers-reduced-motion:reduce){.skilltile{transition:none}.skilltile:hover{transform:none}}</style></head>
-<body class="page-home"><script src="/passage.js"></script>
+<body class="page-home"><script src="/passage.js" defer></script>
 <a class="skip" href="#main-content">Skip to content</a>
 <header class="mast"><nav aria-label="Primary">
 <a class="signature" aria-current="page" href="/home.html">Tharun<span>.</span></a>
@@ -15,7 +15,7 @@
 </nav></header>
 <main id="main-content">
 <section class="cover" aria-label="Introduction">
-<div class="view"><img src="/lake.webp" alt="" fetchpriority="high"></div>
+<div class="view"><img src="/lake.webp" alt="" fetchpriority="high" decoding="async"></div>
 <canvas id="flight" aria-hidden="true"></canvas><script src="/crane.js" defer></script><div class="intro">
 <div class="status"><i></i> Available for work</div>
 <h1>Tharun<br>Sri Krishna<span>.</span></h1>
@@ -53,4 +53,4 @@ button.onclick=async()=>{
  if(on)await audio.resume();else await audio.suspend();
  button.setAttribute('aria-pressed',String(on));button.lastChild.nodeValue=on?'Sound on':'Sound off';
 };
-</script><script src="/gallery.js"></script></body></html>
+</script><script src="/gallery.js" defer></script></body></html>
