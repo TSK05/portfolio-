@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tharunstudio.vercel.app/sitemap.xml
